@@ -1,31 +1,46 @@
-2026-05-28T12:30:46.185+05:30  INFO 22688 --- [UniGraph] [main] com.unigraph.UniGraphApplication         : Starting UniGraphApplication using Java 17.0.12 with PID 22688 (D:\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in D:\Java-Project\UniGraph)
-2026-05-28T12:30:46.187+05:30 DEBUG 22688 --- [UniGraph] [main] com.unigraph.UniGraphApplication         : Running with Spring Boot v3.2.0, Spring v6.1.1
-2026-05-28T12:30:46.189+05:30  INFO 22688 --- [UniGraph] [main] com.unigraph.UniGraphApplication         : No active profile set, falling back to 1 default profile: "default"
-2026-05-28T12:30:48.709+05:30  INFO 22688 --- [UniGraph] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
-2026-05-28T12:30:48.736+05:30  INFO 22688 --- [UniGraph] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-05-28T12:30:48.737+05:30  INFO 22688 --- [UniGraph] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.16]
-2026-05-28T12:30:48.867+05:30  INFO 22688 --- [UniGraph] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-05-28T12:30:48.868+05:30  INFO 22688 --- [UniGraph] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2587 ms
-2026-05-28T12:30:49.792+05:30  INFO 22688 --- [UniGraph] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
-2026-05-28T12:30:49.818+05:30  INFO 22688 --- [UniGraph] [main] com.unigraph.UniGraphApplication         : Started UniGraphApplication in 4.148 seconds (process running for 4.662)
-2026-05-28T12:42:18.636+05:30  INFO 22688 --- [UniGraph] [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-05-28T12:42:18.637+05:30  INFO 22688 --- [UniGraph] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-05-28T12:42:18.639+05:30  INFO 22688 --- [UniGraph] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
-2026-05-28T12:42:18.818+05:30 DEBUG 22688 --- [UniGraph] [http-nio-8080-exec-2] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL query
-2026-05-28T12:42:18.821+05:30 DEBUG 22688 --- [UniGraph] [http-nio-8080-exec-2] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [SELECT * FROM students WHERE id = ?]
-2026-05-28T12:42:18.827+05:30  INFO 22688 --- [UniGraph] [http-nio-8080-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-05-28T12:42:19.296+05:30  INFO 22688 --- [UniGraph] [http-nio-8080-exec-2] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5433a95d
-2026-05-28T12:42:19.303+05:30  INFO 22688 --- [UniGraph] [http-nio-8080-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-05-28T12:42:19.434+05:30 DEBUG 22688 --- [UniGraph] [http-nio-8080-exec-2] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL query
-2026-05-28T12:42:19.435+05:30 DEBUG 22688 --- [UniGraph] [http-nio-8080-exec-2] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [SELECT * FROM courses WHERE id = ?]
-2026-05-28T12:42:19.441+05:30 DEBUG 22688 --- [UniGraph] [http-nio-8080-exec-2] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL query
-2026-05-28T12:42:19.441+05:30 DEBUG 22688 --- [UniGraph] [http-nio-8080-exec-2] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
-2026-05-28T12:42:19.454+05:30 DEBUG 22688 --- [UniGraph] [http-nio-8080-exec-2] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL query
-2026-05-28T12:42:19.454+05:30 DEBUG 22688 --- [UniGraph] [http-nio-8080-exec-2] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE student_id = ?]
-2026-05-28T12:42:19.460+05:30 DEBUG 22688 --- [UniGraph] [http-nio-8080-exec-2] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL update
-2026-05-28T12:42:19.463+05:30 DEBUG 22688 --- [UniGraph] [http-nio-8080-exec-2] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [INSERT INTO enrollments (student_id, course_id) VALUES (?, ?)]
-2026-05-28T12:43:12.815+05:30 DEBUG 22688 --- [UniGraph] [http-nio-8080-exec-3] o.s.jdbc.core.JdbcTemplate               : Executing SQL update and returning generated keys
-2026-05-28T12:43:12.816+05:30 DEBUG 22688 --- [UniGraph] [http-nio-8080-exec-3] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement
-2026-05-28T16:21:30.778+05:30  WARN 22688 --- [UniGraph] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m37s724ms758µs700ns).
-2026-05-28T16:58:33.715+05:30  INFO 22688 --- [UniGraph] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-05-28T16:58:33.718+05:30  INFO 22688 --- [UniGraph] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-06-02 09:55:47.625 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.12 with PID 1544 (D:\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in D:\Java-Project\UniGraph)
+2026-06-02 09:55:47.634 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-06-02 09:55:47.637 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-02 09:55:49.510 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-02 09:55:49.526 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-02 09:55:49.530 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-02 09:55:49.530 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-06-02 09:55:49.631 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-02 09:55:49.632 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1824 ms
+2026-06-02 09:55:50.353 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-02 09:55:50.378 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-02 09:55:50.389 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 3.963 seconds (process running for 5.542)
+2026-06-02 09:57:31.210 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-02 09:57:31.212 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-02 09:57:31.215 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-06-02 09:57:31.284 [http-nio-8080-exec-1] INFO  c.u.s.s.CourseServiceimpl - Fetching all courses
+2026-06-02 09:57:31.288 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT * FROM courses]
+2026-06-02 09:57:31.297 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-02 09:57:31.910 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5225516c
+2026-06-02 09:57:31.916 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-02 09:58:27.854 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-02 09:58:27.857 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-02 12:35:23.064 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.12 with PID 15352 (D:\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in D:\Java-Project\UniGraph)
+2026-06-02 12:35:23.069 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-06-02 12:35:23.096 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-02 12:35:26.124 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-02 12:35:26.142 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-02 12:35:26.148 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-02 12:35:26.148 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-06-02 12:35:26.285 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-02 12:35:26.286 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3022 ms
+2026-06-02 12:35:27.905 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-02 12:35:27.955 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-02 12:35:27.976 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 7.567 seconds (process running for 10.244)
+2026-06-02 12:35:39.216 [http-nio-8080-exec-5] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-02 12:35:39.216 [http-nio-8080-exec-5] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-02 12:35:39.220 [http-nio-8080-exec-5] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 3 ms
+2026-06-02 12:35:39.315 [http-nio-8080-exec-5] INFO  c.u.controller.CourseController - Received request to fetch all courses
+2026-06-02 12:35:39.322 [http-nio-8080-exec-5] INFO  c.u.s.s.CourseServiceimpl - Fetching all courses
+2026-06-02 12:35:39.328 [http-nio-8080-exec-5] INFO  c.u.r.r.CourseRepositoryimpl - Fetching all courses from database
+2026-06-02 12:35:39.331 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT * FROM courses]
+2026-06-02 12:35:39.345 [http-nio-8080-exec-5] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-02 12:35:39.864 [http-nio-8080-exec-5] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@51da84d1
+2026-06-02 12:35:39.868 [http-nio-8080-exec-5] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-02 14:10:11.779 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-02 14:10:11.784 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

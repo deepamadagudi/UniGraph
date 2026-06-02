@@ -9,56 +9,54 @@ import com.unigraph.service.serviceimplementation.EnrollmentServiceimpl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import org.springframework.context.MessageSource;
+import java.util.Locale;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @RestController
 public class EnrollmentController {
 
+    private static final Logger log = LoggerFactory.getLogger(EnrollmentController.class);
     private final EnrollmentService service;
     private final EnrollmentRepositoryimpl repo;
+    private final MessageSource messageSource;
 
-    public EnrollmentController(EnrollmentServiceimpl service,
-                                EnrollmentRepositoryimpl repo) {
+    public EnrollmentController(EnrollmentServiceimpl service, EnrollmentRepositoryimpl repo, MessageSource messageSource) {
         this.service = service;
         this.repo    = repo;
+        this.messageSource = messageSource;
     }
 
     @GetMapping("/enrollments")
     public List<EnrollmentDetail> getAll() {
+        log.info("Received request to fetch all enrollments");
         return service.getAllEnrollments();
     }
 
-//    @PostMapping("/enrollments")
-//    public ResponseEntity<String> enroll(@RequestBody Map<String, Long> body) {
-//        service.enroll(body.get("studentId"), body.get("courseId"));
-//        return ResponseEntity.ok("Enrollment successful.");
-//    }
-@PostMapping("/enrollments")
-public ResponseEntity<ApiResponse> enroll(
-        @RequestBody Map<String, Long> body) {
-
-    Long studentId = body.get("studentId");
-    Long courseId  = body.get("courseId");
-
-    service.enroll(studentId, courseId);
-
-    ApiResponse response = new ApiResponse(
-
-            Map.of(
-                    "studentId", studentId,
-                    "courseId", courseId
-            ),
-
-            "Enrollment successful.",
-
-            200
-    );
-
-    return ResponseEntity.ok(response);
-}
+    @PostMapping("/enrollments")
+    public ResponseEntity<ApiResponse> enroll(
+            @RequestBody Map<String, Long> body) {
+        Long studentId = body.get("studentId");
+        Long courseId  = body.get("courseId");
+        log.info("Received enrollment request for studentId={} and courseId={}", studentId, courseId);
+        service.enroll(studentId, courseId);
+        ApiResponse response = new ApiResponse(
+                Map.of(
+                        "studentId", studentId,
+                        "courseId", courseId
+                ),
+                messageSource.getMessage("enrollment.success", null, Locale.getDefault()), 200);
+        log.info("Enrollment completed successfully for studentId={} and courseId={}", studentId, courseId);
+        return ResponseEntity.ok(response);
+    }
 
     @GetMapping("/students/{id}/courses")
     public List<Course> getStudentCourses(@PathVariable Long id) {
+        log.info("Received request to fetch courses for studentId={}", id);
         return repo.findCoursesByStudentId(id);
     }
 }

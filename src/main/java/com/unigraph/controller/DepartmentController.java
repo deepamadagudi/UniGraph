@@ -3,6 +3,8 @@ package com.unigraph.controller;
 import com.unigraph.model.ApiResponse;
 import com.unigraph.model.Department;
 import com.unigraph.service.service.DepartmentService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,20 +14,28 @@ import java.util.List;
 @RequestMapping("/departments")
 public class DepartmentController {
 
+    private static final Logger log = LoggerFactory.getLogger(DepartmentController.class);
     private final DepartmentService service;
 
-    public DepartmentController(DepartmentService service) { this.service = service; }
+    public DepartmentController(DepartmentService service) {
+        this.service = service;
+    }
 
     @GetMapping
-    public List<Department> getAll() { return service.getAll(); }
+    public List<Department> getAll() {
+        log.info("Received request to fetch all departments");
+        return service.getAll();
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<Department> getById(@PathVariable Long id) {
+        log.info("Received request to fetch department with id={}", id);
         return ResponseEntity.ok(service.getById(id));
     }
 
     @PostMapping
     public ResponseEntity<ApiResponse> create(@RequestBody Department d) {
+        log.info("Received request to create department with name={}", d.getName());
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(service.create(d));
@@ -33,11 +43,13 @@ public class DepartmentController {
 
     @PutMapping("/{id}")
     public ResponseEntity<String> update(@PathVariable Long id, @RequestBody Department d) {
+        log.info("Received request to update department with id={}", id);
         return ResponseEntity.ok(service.update(id, d));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<String> delete(@PathVariable Long id) {
+        log.info("Received request to delete department with id={}", id);
         return ResponseEntity.ok(service.delete(id));
     }
 }

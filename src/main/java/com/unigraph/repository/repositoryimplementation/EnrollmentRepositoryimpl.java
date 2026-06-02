@@ -7,30 +7,35 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 import java.util.List;
 import com.unigraph.model.EnrollmentDetail;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Repository
 public class EnrollmentRepositoryimpl implements EnrollmentRepository {
 
+    private static final Logger log = LoggerFactory.getLogger(EnrollmentRepositoryimpl.class);
     private final JdbcTemplate jdbc;
 
-    public EnrollmentRepositoryimpl(JdbcTemplate jdbc) { this.jdbc = jdbc; }
+    public EnrollmentRepositoryimpl(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
 
     public int countStudentCourses(Long studentId) {
+        log.info("Counting courses for studentId: {}", studentId);
         return jdbc.queryForObject(
                 "SELECT COUNT(*) FROM enrollments WHERE student_id = ?",
-                Integer.class, studentId
-        );
+                Integer.class, studentId);
     }
 
     public int enroll(Long studentId, Long courseId) {
+        log.info("Enrolling studentId {} into courseId {}", studentId, courseId);
         return jdbc.update(
                 "INSERT INTO enrollments (student_id, course_id) VALUES (?, ?)",
-                studentId, courseId
-        );
+                studentId, courseId);
     }
 
     public List<EnrollmentDetail> findAllWithDetails() {
-
+        log.info("Fetching all enrollment details");
         String sql = """
         SELECT s.id AS student_id,
                s.name AS student_name,
@@ -42,14 +47,11 @@ public class EnrollmentRepositoryimpl implements EnrollmentRepository {
         """;
 
         RowMapper<EnrollmentDetail> rm = (rs, rowNum) -> {
-
             EnrollmentDetail detail = new EnrollmentDetail();
-
             detail.setStudentId(rs.getLong("student_id"));
             detail.setStudentName(rs.getString("student_name"));
             detail.setCourseId(rs.getLong("course_id"));
             detail.setCourseName(rs.getString("course_name"));
-
             return detail;
         };
 
@@ -57,11 +59,13 @@ public class EnrollmentRepositoryimpl implements EnrollmentRepository {
     }
 
     public List<Course> findCoursesByStudentId(Long studentId) {
-        String sql = """
+        log.info("Fetching courses for studentId: {}", studentId);
+        String sql = """   
             SELECT c.* FROM courses c
             JOIN enrollments e ON c.id = e.course_id
             WHERE e.student_id = ?
-            """;
+            """;// Don't use star
+
         RowMapper<Course> rm = (rs, rn) -> new Course(
                 rs.getLong("id"), rs.getString("name"),
                 rs.getInt("credits"), rs.getInt("capacity"), rs.getLong("dept_id")

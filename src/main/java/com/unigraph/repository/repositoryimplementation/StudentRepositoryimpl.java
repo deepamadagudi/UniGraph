@@ -28,67 +28,35 @@ public class StudentRepositoryimpl implements StudentRepository {
 
     // SELECT all
     public List<Student> findAll() {
-        return jdbc.query(
-                "SELECT * FROM students",
-                rowMapper
-        );
+        return jdbc.query("SELECT * FROM students", rowMapper);
     }
 
     // SELECT one by id
     public Student findById(Long id) {
         return jdbc.queryForObject(
-                "SELECT * FROM students WHERE id = ?",
-                rowMapper, id
-        );
+                "SELECT * FROM students WHERE id = ?", rowMapper, id);
     }
 
-    // INSERT
-//    public int save(Student s) {
-//        return jdbc.update(
-//                "INSERT INTO students (name, email) VALUES (?, ?)",
-//                s.getName(), s.getEmail()
-//        );
-//    }
-    public Long save(Student s) {
-
-        String sql =
-                "INSERT INTO students (name, email) VALUES (?, ?)";
-
+ public Long save(Student s) {
+        String sql = "INSERT INTO students (name, email) VALUES (?, ?)";
         KeyHolder keyHolder = new GeneratedKeyHolder();
-
         jdbc.update(connection -> {
-
-            PreparedStatement ps =
-                    connection.prepareStatement(
-                            sql,
-                            Statement.RETURN_GENERATED_KEYS
-                    );
-
+            PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
             ps.setString(1, s.getName());
             ps.setString(2, s.getEmail());
-
             return ps;
-
         }, keyHolder);
-
         return keyHolder.getKey().longValue();
     }
 
     // UPDATE
     public int update(Long id, Student s) {
-        return jdbc.update(
-                "UPDATE students SET name = ?, email = ? WHERE id = ?",
-                s.getName(), s.getEmail(), id
-        );
+        return jdbc.update("UPDATE students SET name = ?, email = ? WHERE id = ?", s.getName(), s.getEmail(), id);
     }
 
     // DELETE — remove enrollments first, then the student
     public int deleteById(Long id) {
-        jdbc.update(
-                "DELETE FROM enrollments WHERE student_id = ?", id
-        );
-        return jdbc.update(
-                "DELETE FROM students WHERE id = ?", id
-        );
+        jdbc.update("DELETE FROM enrollments WHERE student_id = ?", id);
+        return jdbc.update("DELETE FROM students WHERE id = ?", id);
     }
 }
