@@ -1,12 +1,15 @@
 package com.unigraph.repository.repositoryimplementation;
 
+import com.unigraph.mapper.CourseRowMapper;
+import com.unigraph.mapper.DepartmentRowMapper;
+import com.unigraph.mapper.StudentRowMapper;
+import com.unigraph.model.Course;
 import com.unigraph.model.Department;
+import com.unigraph.model.Student;
 import com.unigraph.repository.repository.DepartmentRepository;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 import java.util.List;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -16,28 +19,28 @@ public class DepartmentRepositoryimpl implements DepartmentRepository {
     private static final Logger log = LoggerFactory.getLogger(DepartmentRepositoryimpl.class);
 
     private final JdbcTemplate jdbc;
+    //private final CourseRowMapper rowMapper;
+    private final DepartmentRowMapper rowMapper;
+    private final CourseRowMapper  courseRowMapper;   // ← Course mapper
+    private final StudentRowMapper studentRowMapper;
     // Spring injects JdbcTemplate automatically via constructor injection
-    public DepartmentRepositoryimpl(JdbcTemplate jdbc) {
+    public DepartmentRepositoryimpl(JdbcTemplate jdbc, DepartmentRowMapper rowMapper, CourseRowMapper courseRowMapper, StudentRowMapper studentRowMapper) {
         this.jdbc = jdbc;
+        this.rowMapper = rowMapper;
+        this.courseRowMapper = courseRowMapper;
+        this.studentRowMapper = studentRowMapper;
     }
-
-    // RowMapper converts each DB row → Department object
-    private RowMapper<Department> rowMapper = (rs, rowNum) -> new Department(
-            rs.getLong("id"),
-            rs.getString("name"),
-            rs.getString("head")
-    );
 
     @Override
     public List<Department> findAll() {
         log.info("Fetching all departments from database");
-        return jdbc.query("SELECT * FROM departments", rowMapper);
+        return jdbc.query( "SELECT id, name, head FROM departments", rowMapper);
     }
 
     @Override
     public Department findById(Long id) {
         log.info("Fetching department with id: {}", id);
-        return jdbc.queryForObject("SELECT * FROM departments WHERE id = ?", rowMapper, id);
+        return jdbc.queryForObject( "SELECT id, name, head FROM departments WHERE id = ?", rowMapper, id);
     }
 
     @Override
@@ -54,12 +57,52 @@ public class DepartmentRepositoryimpl implements DepartmentRepository {
         return jdbc.update("UPDATE departments SET name = ?, head = ? WHERE id = ?", d.getName(), d.getHead(), id);
     }
 
+//    @Override
+//    public int deleteById(Long id) {
+//        log.info("Deleting department with id: {}", id);
+//        //Use transtion here @ transactinal : where and when
+//        jdbc.update("DELETE FROM enrollments WHERE course_id IN " + "(SELECT id FROM courses WHERE dept_id = ?)", id);
+//        jdbc.update("DELETE FROM courses WHERE dept_id = ?", id);
+//        return jdbc.update("DELETE FROM departments WHERE id = ?", id);
+//    }
+        @Override
+        public int deleteById(Long id) {
+
+            return jdbc.update(
+                    "DELETE FROM departments WHERE id = ?",
+                    id
+            );
+        }
+
+
     @Override
-    public int deleteById(Long id) {
-        log.info("Deleting department with id: {}", id);
-        //Use transtion here @ transactinal : where and when
-        jdbc.update("DELETE FROM enrollments WHERE course_id IN " + "(SELECT id FROM courses WHERE dept_id = ?)", id);
-        jdbc.update("DELETE FROM courses WHERE dept_id = ?", id);
-        return jdbc.update("DELETE FROM departments WHERE id = ?", id);
+    public List<Course> findCoursesByDeptId(Long deptId) {
+        log.info("Fetching courses for deptId: {}", deptId);
+        return jdbc.query(
+                "SELECT id, name, credits, capacity, dept_id " +
+                        "FROM courses WHERE dept_id = ?",
+                courseRowMapper, deptId
+        );
+    }
+
+    @Override
+    public List<Student> findStudentsByCourseId(Long courseId) {
+        log.info("Fetching students for courseId: {}", courseId);
+        return jdbc.query(
+                "SELECT s.id, s.name, s.email " +
+                        "FROM students s " +
+                        "JOIN enrollments e ON s.id = e.student_id " +
+                        "WHERE e.course_id = ?",
+                studentRowMapper, courseId
+        );
+    }
+
+    @Override
+    public int countEnrollmentsByCourseId(Long courseId) {
+        log.info("Counting enrollments for courseId: {}", courseId);
+        return jdbc.queryForObject(
+                "SELECT COUNT(*) FROM enrollments WHERE course_id = ?",
+                Integer.class, courseId
+        );
     }
 }

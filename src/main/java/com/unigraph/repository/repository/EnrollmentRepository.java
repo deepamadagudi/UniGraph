@@ -13,6 +13,10 @@ public interface EnrollmentRepository {
 
         List<EnrollmentDetail> findAllWithDetails();
 
+        int countEnrollments(Long courseId);
+
+        int deleteByDepartmentId(Long deptId);
+
         List<Course> findCoursesByStudentId(Long studentId);
-    }
+}
 

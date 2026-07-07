@@ -1,9 +1,15 @@
 package com.unigraph.service.serviceimplementation;
 
+import com.unigraph.dto.StudentDto;
+import com.unigraph.exception.InvalidCityException;
 import com.unigraph.exception.ResourceNotFoundException;
 import com.unigraph.model.ApiResponse;
+import com.unigraph.model.Course;
 import com.unigraph.model.Student;
+import com.unigraph.repository.repository.EnrollmentRepository;
 import com.unigraph.repository.repository.StudentRepository;
+import com.unigraph.service.service.GeoResult;
+import com.unigraph.service.service.GeoValidationService;
 import com.unigraph.service.service.StudentService;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.dao.DuplicateKeyException;
@@ -22,13 +28,30 @@ public class StudentServiceimpl implements StudentService {
     private static final Logger log = LoggerFactory.getLogger(StudentServiceimpl.class);
     private final StudentRepository repo;
     private final MessageSource messageSource;
+    private final EnrollmentRepository enrollRepo;
+    private final GeoValidationService geoValidationService;
 
-    public StudentServiceimpl(StudentRepository repo, MessageSource messageSource) {this.repo = repo;this.messageSource = messageSource;}
+    public StudentServiceimpl(StudentRepository repo, MessageSource messageSource, EnrollmentRepository enrollRepo, GeoValidationService geoValidationService) {this.repo = repo;this.messageSource = messageSource;
+        this.enrollRepo = enrollRepo;
+        this.geoValidationService = geoValidationService;
+    }
 
-    @Override
-    public List<Student> getAll() {
-        log.info("Fetching all students");
-        return repo.findAll();
+    public List<StudentDto> getAllStudentsWithCourses() {
+
+        List<Student> students = repo.findAll();
+
+        return students.stream()
+                .map(student -> new StudentDto(
+                        student.getId(),
+                        student.getName(),
+                        student.getEmail(),
+                        student.getMobileNumber(),
+                        student.getParentMobileNumber(),
+                        student.getCity(),
+                        student.getRegion(),
+                        student.getLat(),
+                        student.getLon(),
+                        enrollRepo.findCoursesByStudentId(student.getId()))).toList();
     }
 
     public Student getById(Long id) {
@@ -44,6 +67,17 @@ public class StudentServiceimpl implements StudentService {
 
     public ApiResponse create(Student s) {
         log.info("Creating student with email: {}", s.getEmail());
+        if (s.getCity() == null || s.getCity().isBlank()) {
+            throw new InvalidCityException("(empty)");
+        }
+
+        log.info("Validating city: {}", s.getCity());
+        GeoResult geo = geoValidationService.validateAndExtract(s.getCity());
+        s.setRegion(geo.getRegion());
+        s.setLat(geo.getLat());
+        s.setLon(geo.getLon());
+        log.info("City validated — region: {}, lat: {}, lon: {}", geo.getRegion(), geo.getLat(), geo.getLon());
+
         try {
             Long generatedId = repo.save(s);
             log.info("Student created successfully with id: {}", generatedId);
@@ -73,5 +107,23 @@ public class StudentServiceimpl implements StudentService {
         repo.deleteById(id);
         log.info("Student deleted successfully with id: {}", id);
         return messageSource.getMessage("student.deleted", null, Locale.getDefault());
+    }
+
+
+    public StudentDto getStudentWithCourses(Long id) {
+        Student student = getById(id);
+        List<Course> courses = enrollRepo.findCoursesByStudentId(id);
+        return new StudentDto(
+                student.getId(),
+                student.getName(),
+                student.getEmail(),
+                student.getMobileNumber(),
+                student.getParentMobileNumber(),
+                student.getCity(),      // ← add
+                student.getRegion(),    // ← add
+                student.getLat(),       // ← add
+                student.getLon(),
+                courses
+        );
     }
 }

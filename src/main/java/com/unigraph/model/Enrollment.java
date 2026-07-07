@@ -1,7 +1,12 @@
 package com.unigraph.model;
 
+import jakarta.validation.constraints.NotNull;
+
 public class Enrollment {
+    @NotNull(message = "Student ID is required")
     private Long studentId;
+
+    @NotNull(message = "Course ID is required")
     private Long courseId;
 
     public Enrollment() {}

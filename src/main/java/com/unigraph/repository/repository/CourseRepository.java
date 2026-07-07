@@ -8,6 +8,8 @@ public interface CourseRepository {
 
     List<Course> findAll();
 
+    int countEnrollments(Long courseId);
+
     Course findById(Long id);
 
     Long save(Course c);
@@ -16,5 +18,7 @@ public interface CourseRepository {
 
     int deleteById(Long id);
 
-    int countEnrollments(Long courseId);
+    List<Course> findCoursesByStudentId(Long studentId);
+
+    int  deleteByDepartmentId(Long deptId);
 }

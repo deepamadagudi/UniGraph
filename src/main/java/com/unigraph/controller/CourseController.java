@@ -3,6 +3,7 @@ package com.unigraph.controller;
 import com.unigraph.model.ApiResponse;
 import com.unigraph.model.Course;
 import com.unigraph.service.service.CourseService;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -21,10 +22,18 @@ public class CourseController {
         this.service = service;
     }
 
-    @GetMapping
+    @GetMapping("/Allcourses")
     public ResponseEntity<List<Course>> getAll() {
         log.info("Received request to fetch all courses");
         return ResponseEntity.ok(service.getAll());
+    }
+
+    @GetMapping("/full")
+    public ResponseEntity<List<Course>> getFullCourses() {
+        log.info("GET /courses/full request received");
+        List<Course> courses = service.getFullCourses();
+        log.info("Found {} full courses", courses.size());
+        return ResponseEntity.ok(courses);
     }
 
     @GetMapping("/{id}")
@@ -34,7 +43,7 @@ public class CourseController {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse> create(@RequestBody Course c) {
+    public ResponseEntity<ApiResponse> create(@RequestBody @Valid  Course c) {
         log.info("Received request to create course with name={}", c.getName());
         return ResponseEntity
                 .status(HttpStatus.CREATED)

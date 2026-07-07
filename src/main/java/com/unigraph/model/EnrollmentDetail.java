@@ -1,10 +1,28 @@
 package com.unigraph.model;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
 public class EnrollmentDetail {
 
-    private Long   studentId;
+    @NotNull(message = "Student ID is required")
+    @Positive(message = "Student ID must be positive")
+    private Long studentId;
+
+    @NotBlank(message = "Student name is required")
+    @Size(min = 2, max = 100,
+            message = "Student name must be between 2 and 100 characters")
     private String studentName;
-    private Long   courseId;
+
+    @NotNull(message = "Course ID is required")
+    @Positive(message = "Course ID must be positive")
+    private Long courseId;
+
+    @NotBlank(message = "Course name is required")
+    @Size(min = 2, max = 100,
+            message = "Course name must be between 2 and 100 characters")
     private String courseName;
 
     public EnrollmentDetail() {}

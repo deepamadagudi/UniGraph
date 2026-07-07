@@ -23,7 +23,7 @@ public class EnrollmentServiceimpl implements EnrollmentService {
     private final EnrollmentRepositoryimpl enrollRepo;
     private final CourseRepositoryimpl courseRepo;
     private final StudentRepositoryimpl studentRepo;
-    private static final int MAX_COURSE_CAPACITY = 3;
+    private static final int MAX_COURSE_CAPACITY = 30;
     private static final int MAX_STUDENT_COURSES  = 5;
     private final MessageSource messageSource;
 
@@ -60,7 +60,7 @@ public class EnrollmentServiceimpl implements EnrollmentService {
         }
 
         // course capacity
-        int currentEnrollments = courseRepo.countEnrollments(courseId);
+        int currentEnrollments = enrollRepo.countEnrollments(courseId);
         log.info("Current enrollments for course {} : {}",
                 courseId, currentEnrollments);
         if (currentEnrollments >= MAX_COURSE_CAPACITY) {
@@ -98,6 +98,6 @@ public class EnrollmentServiceimpl implements EnrollmentService {
             );
         }
         log.info("Fetching enrolled courses for student id: {}", studentId);
-        return enrollRepo.findCoursesByStudentId(studentId);
+        return courseRepo.findCoursesByStudentId(studentId);
     }
 }

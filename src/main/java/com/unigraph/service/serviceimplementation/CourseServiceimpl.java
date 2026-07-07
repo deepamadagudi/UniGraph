@@ -5,7 +5,10 @@ import com.unigraph.model.ApiResponse;
 import com.unigraph.model.Course;
 import com.unigraph.repository.repositoryimplementation.CourseRepositoryimpl;
 import com.unigraph.repository.repositoryimplementation.DepartmentRepositoryimpl;
+import com.unigraph.repository.repositoryimplementation.ProfessorRepositoryImpl;
+import com.unigraph.service.service.CourseEnrichmentResult;
 import com.unigraph.service.service.CourseService;
+import com.unigraph.service.service.OpenLibraryService;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -21,11 +24,15 @@ import java.util.Locale;
     private final CourseRepositoryimpl courseRepo;
     private final DepartmentRepositoryimpl deptRepo;
     private final MessageSource messageSource;
+    private final ProfessorRepositoryImpl professorRepo;
+    private final OpenLibraryService openLibraryService;
 
-    public CourseServiceimpl(CourseRepositoryimpl courseRepo, DepartmentRepositoryimpl deptRepo, MessageSource messageSource) {
+    public CourseServiceimpl(CourseRepositoryimpl courseRepo, DepartmentRepositoryimpl deptRepo, MessageSource messageSource, ProfessorRepositoryImpl professorRepo, OpenLibraryService openLibraryService) {
         this.courseRepo = courseRepo;
         this.deptRepo   = deptRepo;
         this.messageSource = messageSource;
+        this.professorRepo = professorRepo;
+        this.openLibraryService = openLibraryService;
     }
 
     public List<Course> getAll() {
@@ -52,26 +59,53 @@ import java.util.Locale;
             log.error("Department not found while creating course. DeptId: {}", c.getDeptId());
             throw new ResourceNotFoundException(messageSource.getMessage("course.create.department.not.found", new Object[]{c.getDeptId()}, Locale.getDefault()  ));
         }
+
+        try {
+            professorRepo.findById(c.getProfessorId());
+        } catch (EmptyResultDataAccessException e) {
+            log.error("Professor not found while creating course. ProfessorId: {}", c.getProfessorId());
+            throw new ResourceNotFoundException(
+                    "Professor not found with id: " + c.getProfessorId());
+        }
+
+        log.info("Fetching enrichment data from OpenLibrary for: {}", c.getName());
+        CourseEnrichmentResult enrichment = openLibraryService.enrichCourse(c.getName());
+        c.setSuggestedIsbn(enrichment.getIsbn());
+        c.setCoverUrl(enrichment.getCoverUrl());
+        log.info("Enrichment complete — ISBN: {}, CoverUrl: {}", enrichment.getIsbn(), enrichment.getCoverUrl());
+
         Long courseId = courseRepo.save(c);
         log.info("Course created successfully with id: {}", courseId);
         return new ApiResponse(
-                Map.of("courseId", courseId),
+                Map.of("courseId", courseId,
+                "suggestedIsbn", enrichment.getIsbn()   != null ? enrichment.getIsbn()   : "Not found",
+                "coverUrl",      enrichment.getCoverUrl() != null ? enrichment.getCoverUrl() : "Not found"),
                 messageSource.getMessage("course.created", null, Locale.getDefault()), 201);
     }
 
     public String update(Long id, Course c) {
         log.info("Updating course with id: {}", id);
-        getById(id);
+        getById(id);//
         courseRepo.update(id, c);
+        professorRepo.findById(c.getProfessorId());
         log.info("Course updated successfully with id: {}", id);
         return messageSource.getMessage("course.updated", null, Locale.getDefault());
     }
 
     public String delete(Long id) {
         log.info("Deleting course with id: {}", id);
-        getById(id);
+        getById(id);//dead code
         courseRepo.deleteById(id);
         log.info("Course deleted successfully with id: {}", id);
         return messageSource.getMessage("course.deleted", null, Locale.getDefault());
     }
+
+    @Override
+    public List<Course> getFullCourses() {
+        return courseRepo.findAll()
+                .stream()
+                .filter(course ->
+                        courseRepo.countEnrollments(course.getId()) >= course.getCapacity()).toList();
+    }
+
 }

@@ -1,5 +1,10 @@
 package com.unigraph.model;
 
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
 public class ApiResponse {
 
     private Object  data;
@@ -11,7 +16,7 @@ public class ApiResponse {
         this.message = message;
         this.status  = status;
     }
-
+    // rather then getters and setters :m use loambark
     public Object getData() {
         return data;
     }
