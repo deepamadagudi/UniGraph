@@ -36,21 +36,6 @@ public class OpenLibraryServiceImpl implements OpenLibraryService {
             }
             String isbn     = null;
             String coverUrl = null;
-            // ── Search first 5 results for a doc that has both isbn and cover_i ──
-//            int limit = Math.min(10, docs.size());
-//            for (int i = 0; i < limit; i++) {
-//                JsonNode doc = docs.get(i);
-//                JsonNode isbnNode = doc.path("cover_edition_key");//isbn number
-//                if (isbn == null && isbnNode.isArray() && isbnNode.size() > 0) {
-//                    isbn = isbnNode.get(0).asText();
-//                }
-//                JsonNode coverNode = doc.path("cover_i");
-//                if (coverUrl == null && !coverNode.isMissingNode()) {
-//                    long coverId = coverNode.asLong();
-//                    coverUrl = "https://covers.openlibrary.org/b/id/" + coverId + "-M.jpg";
-//                }
-//                if (isbn != null && coverUrl != null) break;
-//            }
             for (JsonNode doc : docs) {
                 JsonNode isbnNode = doc.path("isbn");
                 if (isbn == null && isbnNode.isArray() && isbnNode.size() > 0) {

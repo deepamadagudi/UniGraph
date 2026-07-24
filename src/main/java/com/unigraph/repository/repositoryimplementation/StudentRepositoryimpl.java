@@ -109,4 +109,11 @@ public class StudentRepositoryimpl implements StudentRepository {
         jdbc.update("DELETE FROM enrollments WHERE student_id = ?", id);
         return jdbc.update("DELETE FROM students WHERE id = ?", id);
     }
+
+    @Override
+    public Student findByEmail(String email) {
+        String sql = "SELECT * FROM students WHERE email = ?";
+        List<Student> matches = jdbc.query(sql, rowMapper, email); // reuse whatever RowMapper your existing findById/findAll use
+        return matches.isEmpty() ? null : matches.get(0);
+    }
 }

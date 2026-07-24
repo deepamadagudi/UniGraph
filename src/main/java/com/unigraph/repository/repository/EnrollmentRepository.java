@@ -18,5 +18,7 @@ public interface EnrollmentRepository {
         int deleteByDepartmentId(Long deptId);
 
         List<Course> findCoursesByStudentId(Long studentId);
+
+        boolean existsByStudentAndCourse(Long studentId, Long courseId);
 }
 

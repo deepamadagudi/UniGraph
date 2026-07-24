@@ -3,6 +3,7 @@ package com.unigraph.service.serviceimplementation;
 import com.unigraph.dto.StudentDto;
 import com.unigraph.exception.InvalidCityException;
 import com.unigraph.exception.ResourceNotFoundException;
+import com.unigraph.mail.ReportMailService;
 import com.unigraph.model.ApiResponse;
 import com.unigraph.model.Course;
 import com.unigraph.model.Student;
@@ -30,16 +31,16 @@ public class StudentServiceimpl implements StudentService {
     private final MessageSource messageSource;
     private final EnrollmentRepository enrollRepo;
     private final GeoValidationService geoValidationService;
+    private final ReportMailService reportMailService;
 
-    public StudentServiceimpl(StudentRepository repo, MessageSource messageSource, EnrollmentRepository enrollRepo, GeoValidationService geoValidationService) {this.repo = repo;this.messageSource = messageSource;
+    public StudentServiceimpl(StudentRepository repo, MessageSource messageSource, EnrollmentRepository enrollRepo, GeoValidationService geoValidationService, ReportMailService reportMailService) {this.repo = repo;this.messageSource = messageSource;
         this.enrollRepo = enrollRepo;
         this.geoValidationService = geoValidationService;
+        this.reportMailService = reportMailService;
     }
 
     public List<StudentDto> getAllStudentsWithCourses() {
-
         List<Student> students = repo.findAll();
-
         return students.stream()
                 .map(student -> new StudentDto(
                         student.getId(),
@@ -70,7 +71,6 @@ public class StudentServiceimpl implements StudentService {
         if (s.getCity() == null || s.getCity().isBlank()) {
             throw new InvalidCityException("(empty)");
         }
-
         log.info("Validating city: {}", s.getCity());
         GeoResult geo = geoValidationService.validateAndExtract(s.getCity());
         s.setRegion(geo.getRegion());
@@ -81,6 +81,9 @@ public class StudentServiceimpl implements StudentService {
         try {
             Long generatedId = repo.save(s);
             log.info("Student created successfully with id: {}", generatedId);
+            s.setId(generatedId);
+            List<Course> courses = enrollRepo.findCoursesByStudentId(generatedId);
+            reportMailService.sendStudentRegistrationEmail(s, courses);
             return new ApiResponse(
                     Map.of("studentId", generatedId),
                     messageSource.getMessage(
@@ -98,7 +101,6 @@ public class StudentServiceimpl implements StudentService {
         repo.update(id, s);
         log.info("Student updated successfully with id: {}", id);
         return messageSource.getMessage("student.updated", null, Locale.getDefault());
-
     }
 
     public String delete(Long id) {
@@ -119,9 +121,9 @@ public class StudentServiceimpl implements StudentService {
                 student.getEmail(),
                 student.getMobileNumber(),
                 student.getParentMobileNumber(),
-                student.getCity(),      // ← add
-                student.getRegion(),    // ← add
-                student.getLat(),       // ← add
+                student.getCity(),
+                student.getRegion(),
+                student.getLat(),
                 student.getLon(),
                 courses
         );

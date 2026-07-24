@@ -29,4 +29,6 @@ public interface DepartmentRepository {
 
     // count enrollments for a course
     int           countEnrollmentsByCourseId(Long courseId);
+
+    void deleteDepartment(Long departmentId);
 }

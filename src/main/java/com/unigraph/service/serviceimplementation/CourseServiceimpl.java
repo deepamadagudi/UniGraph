@@ -6,6 +6,7 @@ import com.unigraph.model.Course;
 import com.unigraph.repository.repositoryimplementation.CourseRepositoryimpl;
 import com.unigraph.repository.repositoryimplementation.DepartmentRepositoryimpl;
 import com.unigraph.repository.repositoryimplementation.ProfessorRepositoryImpl;
+import com.unigraph.service.CourseEnrichmentTask;
 import com.unigraph.service.service.CourseEnrichmentResult;
 import com.unigraph.service.service.CourseService;
 import com.unigraph.service.service.OpenLibraryService;
@@ -26,13 +27,15 @@ import java.util.Locale;
     private final MessageSource messageSource;
     private final ProfessorRepositoryImpl professorRepo;
     private final OpenLibraryService openLibraryService;
+    private final CourseEnrichmentTask enrichmentTask;
 
-    public CourseServiceimpl(CourseRepositoryimpl courseRepo, DepartmentRepositoryimpl deptRepo, MessageSource messageSource, ProfessorRepositoryImpl professorRepo, OpenLibraryService openLibraryService) {
+    public CourseServiceimpl(CourseRepositoryimpl courseRepo, DepartmentRepositoryimpl deptRepo, MessageSource messageSource, ProfessorRepositoryImpl professorRepo, OpenLibraryService openLibraryService, CourseEnrichmentTask enrichmentTask) {
         this.courseRepo = courseRepo;
         this.deptRepo   = deptRepo;
         this.messageSource = messageSource;
         this.professorRepo = professorRepo;
         this.openLibraryService = openLibraryService;
+        this.enrichmentTask = enrichmentTask;
     }
 
     public List<Course> getAll() {
@@ -57,7 +60,9 @@ import java.util.Locale;
             deptRepo.findById(c.getDeptId());
         } catch (EmptyResultDataAccessException e) {
             log.error("Department not found while creating course. DeptId: {}", c.getDeptId());
-            throw new ResourceNotFoundException(messageSource.getMessage("course.create.department.not.found", new Object[]{c.getDeptId()}, Locale.getDefault()  ));
+            throw new ResourceNotFoundException(messageSource.getMessage("course.create.department.not.found",
+                    new Object[]{c.getDeptId()}, Locale.getDefault()  ));
+
         }
 
         try {
@@ -67,20 +72,32 @@ import java.util.Locale;
             throw new ResourceNotFoundException(
                     "Professor not found with id: " + c.getProfessorId());
         }
-
-        log.info("Fetching enrichment data from OpenLibrary for: {}", c.getName());
-        CourseEnrichmentResult enrichment = openLibraryService.enrichCourse(c.getName());
-        c.setSuggestedIsbn(enrichment.getIsbn());
-        c.setCoverUrl(enrichment.getCoverUrl());
-        log.info("Enrichment complete — ISBN: {}, CoverUrl: {}", enrichment.getIsbn(), enrichment.getCoverUrl());
-
         Long courseId = courseRepo.save(c);
-        log.info("Course created successfully with id: {}", courseId);
+        log.info("Course saved with id: {} — enrichment starting in background", courseId);
+        // ── Fire and forget — runs in background thread ──
+        enrichmentTask.enrichAsync(courseId, c.getName());
+        // Return instantly — don't wait for OpenLibrary
         return new ApiResponse(
-                Map.of("courseId", courseId,
-                "suggestedIsbn", enrichment.getIsbn()   != null ? enrichment.getIsbn()   : "Not found",
-                "coverUrl",      enrichment.getCoverUrl() != null ? enrichment.getCoverUrl() : "Not found"),
-                messageSource.getMessage("course.created", null, Locale.getDefault()), 201);
+                Map.of(
+                        "courseId", courseId,
+                        "enrichmentStatus", "pending — ISBN and cover will be updated shortly"
+                ),
+                messageSource.getMessage("course.created", null, Locale.getDefault()),
+                201
+        );
+//        log.info("Fetching enrichment data from OpenLibrary for: {}", c.getName());
+//        CourseEnrichmentResult enrichment = openLibraryService.enrichCourse(c.getName());
+//        c.setSuggestedIsbn(enrichment.getIsbn());
+//        c.setCoverUrl(enrichment.getCoverUrl());
+//        log.info("Enrichment complete — ISBN: {}, CoverUrl: {}", enrichment.getIsbn(), enrichment.getCoverUrl());
+//
+//        Long courseId = courseRepo.save(c);
+//        log.info("Course created successfully with id: {}", courseId);
+//        return new ApiResponse(
+//                Map.of("courseId", courseId,
+//                "suggestedIsbn", enrichment.getIsbn()   != null ? enrichment.getIsbn()   : "Not found",
+//                "coverUrl",      enrichment.getCoverUrl() != null ? enrichment.getCoverUrl() : "Not found"),
+//                messageSource.getMessage("course.created", null, Locale.getDefault()), 201);
     }
 
     public String update(Long id, Course c) {

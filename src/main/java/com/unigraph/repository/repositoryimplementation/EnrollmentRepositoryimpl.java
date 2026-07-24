@@ -130,4 +130,12 @@ public class EnrollmentRepositoryimpl implements EnrollmentRepository {
         return jdbc.query(sql, rm, studentId);
     }
 
+    @Override
+    public boolean existsByStudentAndCourse(Long studentId, Long courseId) {
+        Integer count = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM enrollments WHERE student_id = ? AND course_id = ?",
+                Integer.class, studentId, courseId);
+        return count != null && count > 0;
+    }
+
 }

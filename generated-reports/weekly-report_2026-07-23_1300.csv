@@ -1,0 +1,28 @@
+DepartmentId,DepartmentName,Head,CourseId,CourseName,Credits,Capacity,EnrolledCount,AvailableSeats,StudentId,StudentName,StudentEmail,StudentMobile
+1,Computer Science,Dr. Smith,1,Java Programming,4,30,5,25,1,John Doe,john@example.com,0912345678
+1,Computer Science,Dr. Smith,1,Java Programming,4,30,5,25,2,Alice Brown,alice@example.com,0823456789
+1,Computer Science,Dr. Smith,1,Java Programming,4,30,5,25,3,Alice,alice@test.com,0934567890
+1,Computer Science,Dr. Smith,1,Java Programming,4,30,5,25,20,Sneha Reddy,sneha.reddy.test@example.com,9000000004
+1,Computer Science,Dr. Smith,1,Java Programming,4,30,5,25,22,Meera Joshi,meera.joshi.test@example.com,9000000010
+1,Computer Science,Dr. Smith,2,Database Systems,3,30,5,25,4,Bob,bob@test.com,0745678901
+1,Computer Science,Dr. Smith,2,Database Systems,3,30,5,25,5,Charlie,charlie@test.com,0856789012
+1,Computer Science,Dr. Smith,2,Database Systems,3,30,5,25,13,Deepa B Madagudi,deepa.madagudi@isteer.com,+84907654321
+1,Computer Science,Dr. Smith,2,Database Systems,3,30,5,25,19,Amit Sharma,amit.sharma.test@example.com,9000000003
+1,Computer Science,Dr. Smith,2,Database Systems,3,30,5,25,21,Anjali Nair,anjali.nair.test@example.com,9000000006
+1,Computer Science,Dr. Smith,4,Java,4,3,3,0,1,John Doe,john@example.com,0912345678
+1,Computer Science,Dr. Smith,4,Java,4,3,3,0,2,Alice Brown,alice@example.com,0823456789
+1,Computer Science,Dr. Smith,4,Java,4,3,3,0,3,Alice,alice@test.com,0934567890
+1,Computer Science,Dr. Smith,5,Spring Boot,4,2,2,0,3,Alice,alice@test.com,0934567890
+1,Computer Science,Dr. Smith,5,Spring Boot,4,2,2,0,18,Rahul Sharma,deepamadagudi03@gmail.com,0912345678
+1,Computer Science,Dr. Smith,6,Microservices,3,5,0,5,,,,
+1,Computer Science,Dr. Smith,7,Introduction to Algorithms,3,40,0,40,,,,
+1,Computer Science,Dr. Smith,8,Introduction to Algorithms,3,40,0,40,,,,
+1,Computer Science,Dr. Smith,9,Machine Learning,3,30,0,30,,,,
+1,Computer Science,Dr. Smith,10,Java Programming,4,30,0,30,,,,
+1,Computer Science,Dr. Smith,11,Java Programming,4,30,0,30,,,,
+1,Computer Science,Dr. Smith,12,Java Programming,4,30,0,30,,,,
+1,Computer Science,Dr. Smith,16,Maths,4,30,0,30,,,,
+2,Electronics,Dr. Johnson,19,course,3,5,0,5,,,,
+4,Electronics,David Brown,13,python,4,3,0,3,,,,
+4,Electronics,David Brown,14,python,4,3,0,3,,,,
+4,Electronics,David Brown,15,Ai/ML,4,3,0,3,,,,

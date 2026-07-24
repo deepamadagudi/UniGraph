@@ -14,4 +14,6 @@ public interface StudentRepository {
     int update(Long id, Student s);
 
     int deleteById(Long id);
+
+    Student findByEmail(String email);
 }

@@ -1,0 +1,375 @@
+2026-06-24 12:33:40.670 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-24 12:33:40.710 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 25472 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-06-24 12:33:40.710 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-06-24 12:33:40.711 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-24 12:33:41.590 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-24 12:33:41.596 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-24 12:33:41.598 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-24 12:33:41.598 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-06-24 12:33:41.638 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-24 12:33:41.640 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 889 ms
+2026-06-24 12:33:41.956 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-24 12:33:41.970 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-24 12:33:41.976 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 1.724 seconds (process running for 2.049)
+2026-06-24 12:33:55.690 [http-nio-8080-exec-4] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-24 12:33:55.690 [http-nio-8080-exec-4] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-24 12:33:55.690 [http-nio-8080-exec-4] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-06-24 12:34:20.976 [http-nio-8080-exec-2] INFO  c.u.controller.StudentController - GET /students request received
+2026-06-24 12:34:20.977 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email FROM students]
+2026-06-24 12:34:20.980 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-24 12:34:21.129 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@39195e1
+2026-06-24 12:34:21.130 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-24 12:34:34.076 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-24 12:34:34.080 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-24 12:42:51.689 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-24 12:42:51.723 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 25096 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-06-24 12:42:51.724 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-06-24 12:42:51.724 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-24 12:42:52.503 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-24 12:42:52.509 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-24 12:42:52.510 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-24 12:42:52.510 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-06-24 12:42:52.552 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-24 12:42:52.552 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 791 ms
+2026-06-24 12:42:52.886 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-24 12:42:52.900 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-24 12:42:52.906 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 1.586 seconds (process running for 1.849)
+2026-06-24 12:43:04.094 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-24 12:43:04.094 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-24 12:43:04.095 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-06-24 12:43:04.115 [http-nio-8080-exec-1] INFO  c.u.controller.StudentController - GET /students request received
+2026-06-24 12:43:04.117 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number FROM students]
+2026-06-24 12:43:04.121 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-24 12:43:04.250 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5c01f394
+2026-06-24 12:43:04.251 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-24 12:43:04.285 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:43:04.286 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:43:04.298 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:43:04.299 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:43:04.301 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:43:04.301 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:43:04.302 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:43:04.302 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:43:04.302 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:43:04.303 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:43:04.303 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:43:04.304 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:43:04.304 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:43:04.304 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:43:04.305 [http-nio-8080-exec-1] INFO  c.u.controller.StudentController - Fetched 7 students
+2026-06-24 12:43:25.163 [http-nio-8080-exec-7] INFO  c.u.controller.StudentController - GET /students/1 request received
+2026-06-24 12:43:25.163 [http-nio-8080-exec-7] INFO  c.u.s.s.StudentServiceimpl - Fetching student with id: 1
+2026-06-24 12:43:25.163 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:43:25.164 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, email, mobile_number, parent_mobile_number FROM students WHERE id = ?]
+2026-06-24 12:43:25.165 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:43:25.166 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:43:25.167 [http-nio-8080-exec-7] INFO  c.u.controller.StudentController - Student found with id=1
+2026-06-24 12:44:03.558 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-24 12:44:03.563 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-24 12:50:45.806 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-24 12:50:45.848 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 29632 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-06-24 12:50:45.848 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-06-24 12:50:45.849 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-24 12:50:46.745 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-24 12:50:46.751 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-24 12:50:46.754 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-24 12:50:46.754 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-06-24 12:50:46.804 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-24 12:50:46.805 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 922 ms
+2026-06-24 12:50:47.187 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-24 12:50:47.202 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-24 12:50:47.207 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 1.809 seconds (process running for 2.146)
+2026-06-24 12:50:53.153 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-24 12:50:53.153 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-24 12:50:53.154 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-06-24 12:50:53.183 [http-nio-8080-exec-1] INFO  c.u.controller.StudentController - GET /students/1 request received
+2026-06-24 12:50:53.183 [http-nio-8080-exec-1] INFO  c.u.s.s.StudentServiceimpl - Fetching student with id: 1
+2026-06-24 12:50:53.189 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:50:53.190 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, email, mobile_number, parent_mobile_number FROM students WHERE id = ?]
+2026-06-24 12:50:53.193 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-24 12:50:53.369 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6a461f8e
+2026-06-24 12:50:53.371 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-24 12:50:53.408 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:50:53.408 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:50:53.410 [http-nio-8080-exec-1] INFO  c.u.controller.StudentController - Student found with id=1
+2026-06-24 12:52:11.939 [http-nio-8080-exec-5] WARN  o.s.web.servlet.PageNotFound - No mapping for GET /students//Allstudents
+2026-06-24 12:52:22.177 [http-nio-8080-exec-7] INFO  c.u.controller.StudentController - GET /students request received
+2026-06-24 12:52:22.178 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number FROM students]
+2026-06-24 12:52:22.180 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:52:22.181 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:52:22.182 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:52:22.182 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:52:22.184 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:52:22.184 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:52:22.186 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:52:22.187 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:52:22.188 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:52:22.188 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:52:22.189 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:52:22.189 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:52:22.190 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 12:52:22.190 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 12:52:22.190 [http-nio-8080-exec-7] INFO  c.u.controller.StudentController - Fetched 7 students
+2026-06-24 12:53:41.222 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-24 12:53:41.227 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-24 14:21:55.746 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-24 14:21:55.777 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 25784 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-06-24 14:21:55.777 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-06-24 14:21:55.778 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-24 14:21:56.522 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-24 14:21:56.526 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-24 14:21:56.527 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-24 14:21:56.528 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-06-24 14:21:56.567 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-24 14:21:56.569 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 761 ms
+2026-06-24 14:21:56.893 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-24 14:21:56.906 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-24 14:21:56.912 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 1.525 seconds (process running for 1.794)
+2026-06-24 14:22:08.568 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-24 14:22:08.568 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-24 14:22:08.569 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-06-24 14:22:08.584 [http-nio-8080-exec-1] INFO  c.u.controller.StudentController - GET /students request received
+2026-06-24 14:22:08.585 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number FROM students]
+2026-06-24 14:22:08.588 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-24 14:22:08.718 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2436bfeb
+2026-06-24 14:22:08.720 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-24 14:22:08.754 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:22:08.755 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:22:08.766 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:22:08.766 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:22:08.767 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:22:08.768 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:22:08.768 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:22:08.769 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:22:08.769 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:22:08.770 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:22:08.770 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:22:08.771 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:22:08.771 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:22:08.772 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:22:08.772 [http-nio-8080-exec-1] INFO  c.u.controller.StudentController - Fetched 7 students
+2026-06-24 14:22:23.767 [http-nio-8080-exec-8] INFO  c.u.controller.StudentController - GET /students/1 request received
+2026-06-24 14:22:23.767 [http-nio-8080-exec-8] INFO  c.u.s.s.StudentServiceimpl - Fetching student with id: 1
+2026-06-24 14:22:23.768 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:22:23.768 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, email, mobile_number, parent_mobile_number FROM students WHERE id = ?]
+2026-06-24 14:22:23.770 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:22:23.770 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:22:23.771 [http-nio-8080-exec-8] INFO  c.u.controller.StudentController - Student found with id=1
+2026-06-24 14:22:50.592 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-24 14:22:50.596 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-24 14:42:20.768 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-24 14:42:20.803 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 15648 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-06-24 14:42:20.803 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-06-24 14:42:20.804 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-24 14:42:21.544 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-24 14:42:21.556 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-24 14:42:21.557 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-24 14:42:21.557 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-06-24 14:42:21.599 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-24 14:42:21.600 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 761 ms
+2026-06-24 14:42:21.890 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-24 14:42:21.903 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-24 14:42:21.908 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 1.471 seconds (process running for 1.732)
+2026-06-24 14:43:21.828 [http-nio-8080-exec-5] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-24 14:43:21.828 [http-nio-8080-exec-5] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-24 14:43:21.829 [http-nio-8080-exec-5] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-06-24 14:43:21.851 [http-nio-8080-exec-5] INFO  c.u.controller.StudentController - GET /students/1 request received
+2026-06-24 14:43:21.852 [http-nio-8080-exec-5] INFO  c.u.s.s.StudentServiceimpl - Fetching student with id: 1
+2026-06-24 14:43:21.853 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:43:21.854 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, email, mobile_number, parent_mobile_number FROM students WHERE id = ?]
+2026-06-24 14:43:21.856 [http-nio-8080-exec-5] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-24 14:43:21.973 [http-nio-8080-exec-5] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4bb28484
+2026-06-24 14:43:21.975 [http-nio-8080-exec-5] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-24 14:43:22.014 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:43:22.015 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:43:22.016 [http-nio-8080-exec-5] INFO  c.u.controller.StudentController - Student found with id=1
+2026-06-24 14:43:38.469 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-24 14:43:38.473 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-24 14:44:07.118 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-24 14:44:07.147 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 24656 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-06-24 14:44:07.148 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-06-24 14:44:07.148 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-24 14:44:07.897 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-24 14:44:07.909 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-24 14:44:07.911 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-24 14:44:07.911 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-06-24 14:44:07.953 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-24 14:44:07.954 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 773 ms
+2026-06-24 14:44:08.254 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-24 14:44:08.269 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-24 14:44:08.275 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 1.509 seconds (process running for 1.775)
+2026-06-24 14:44:28.794 [http-nio-8080-exec-2] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-24 14:44:28.795 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-24 14:44:28.795 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-06-24 14:44:28.822 [http-nio-8080-exec-2] INFO  c.u.controller.StudentController - GET /students request received
+2026-06-24 14:44:28.824 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number FROM students]
+2026-06-24 14:44:28.827 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-24 14:44:28.940 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@47f9db81
+2026-06-24 14:44:28.942 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-24 14:44:28.973 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:44:28.973 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:44:28.985 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:44:28.985 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:44:28.987 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:44:28.987 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:44:28.988 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:44:28.988 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:44:28.989 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:44:28.989 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:44:28.990 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:44:28.990 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:44:28.991 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:44:28.991 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:44:28.992 [http-nio-8080-exec-2] INFO  c.u.controller.StudentController - Fetched 7 students
+2026-06-24 14:44:41.692 [http-nio-8080-exec-3] INFO  c.u.controller.StudentController - GET /students/5 request received
+2026-06-24 14:44:41.692 [http-nio-8080-exec-3] INFO  c.u.s.s.StudentServiceimpl - Fetching student with id: 5
+2026-06-24 14:44:41.692 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:44:41.692 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, email, mobile_number, parent_mobile_number FROM students WHERE id = ?]
+2026-06-24 14:44:41.695 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:44:41.696 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:44:41.697 [http-nio-8080-exec-3] INFO  c.u.controller.StudentController - Student found with id=5
+2026-06-24 14:50:16.381 [http-nio-8080-exec-10] INFO  c.u.controller.StudentController - POST /students request received. Name=Nguyen Van A, Email=nguyen@example.com
+2026-06-24 14:50:16.381 [http-nio-8080-exec-10] INFO  c.u.s.s.StudentServiceimpl - Creating student with email: nguyen@example.com
+2026-06-24 14:50:16.381 [http-nio-8080-exec-10] INFO  c.u.s.s.CourseServiceimpl - Creating student: nguyen@example.com
+2026-06-24 14:50:16.382 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL update and returning generated keys
+2026-06-24 14:50:16.382 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement
+2026-06-24 14:50:16.408 [http-nio-8080-exec-10] INFO  c.u.s.s.CourseServiceimpl - Student created with id: 8
+2026-06-24 14:50:16.408 [http-nio-8080-exec-10] INFO  c.u.s.s.StudentServiceimpl - Student created successfully with id: 8
+2026-06-24 14:50:16.410 [http-nio-8080-exec-10] INFO  c.u.controller.StudentController - Student created successfully
+2026-06-24 14:50:49.903 [http-nio-8080-exec-1] INFO  c.u.controller.StudentController - GET /students/8 request received
+2026-06-24 14:50:49.903 [http-nio-8080-exec-1] INFO  c.u.s.s.StudentServiceimpl - Fetching student with id: 8
+2026-06-24 14:50:49.903 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:50:49.903 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, email, mobile_number, parent_mobile_number FROM students WHERE id = ?]
+2026-06-24 14:50:49.904 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 14:50:49.905 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.* FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-06-24 14:50:49.906 [http-nio-8080-exec-1] INFO  c.u.controller.StudentController - Student found with id=8
+2026-06-24 14:51:21.589 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-24 14:51:21.593 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-24 17:52:26.900 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-24 17:52:26.928 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 26180 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-06-24 17:52:26.928 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-06-24 17:52:26.929 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-24 17:52:27.717 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-24 17:52:27.722 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-24 17:52:27.725 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-24 17:52:27.725 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-06-24 17:52:27.763 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-24 17:52:27.764 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 805 ms
+2026-06-24 17:52:28.069 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-24 17:52:28.086 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-24 17:52:28.092 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 1.545 seconds (process running for 1.921)
+2026-06-24 17:52:45.128 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-24 17:52:45.128 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-24 17:52:45.129 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-06-24 17:52:45.153 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id,name,email,dept_id FROM professors]
+2026-06-24 17:52:45.156 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-24 17:52:45.277 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3555293e
+2026-06-24 17:52:45.279 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-24 17:53:04.609 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 17:53:04.609 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id,name,email,dept_id FROM professors WHERE id=?]
+2026-06-24 17:53:11.161 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-06-24 17:53:11.161 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id,name,email,dept_id FROM professors WHERE id=?]
+2026-06-24 17:54:07.546 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-24 17:54:07.550 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

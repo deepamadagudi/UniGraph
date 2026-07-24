@@ -1,0 +1,1434 @@
+2026-07-16 10:51:31.385 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-16 10:51:31.413 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 11228 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-07-16 10:51:31.414 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-07-16 10:51:31.415 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-16 10:51:32.528 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-16 10:51:32.535 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-16 10:51:32.537 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-16 10:51:32.538 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-07-16 10:51:32.587 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-16 10:51:32.588 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1141 ms
+2026-07-16 10:51:33.022 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-07-16 10:51:33.036 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-07-16 10:51:33.046 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 2.05 seconds (process running for 3.534)
+2026-07-16 10:51:36.938 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-16 10:51:36.939 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-07-16 10:51:36.940 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-07-16 10:51:36.988 [http-nio-8080-exec-1] INFO  c.u.controller.EnrollmentController - Received request to fetch all enrollments
+2026-07-16 10:51:36.988 [http-nio-8080-exec-1] INFO  c.u.s.s.EnrollmentServiceimpl - Fetching all enrollment details
+2026-07-16 10:51:36.991 [http-nio-8080-exec-1] INFO  c.u.r.r.EnrollmentRepositoryimpl - Fetching all enrollment details
+2026-07-16 10:51:36.992 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT s.id   AS student_id,
+       s.name AS student_name,
+       c.id   AS course_id,
+       c.name AS course_name
+FROM   enrollments e
+JOIN   students s ON e.student_id = s.id
+JOIN   courses  c ON e.course_id  = c.id
+]
+2026-07-16 10:51:36.996 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-16 10:51:37.243 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@57f9936
+2026-07-16 10:51:37.245 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-16 10:51:41.721 [http-nio-8080-exec-2] INFO  c.u.controller.DepartmentController - Received request to fetch all departments
+2026-07-16 10:51:41.722 [http-nio-8080-exec-2] INFO  c.u.s.s.DepartmentServiceimpl - Fetching all departments
+2026-07-16 10:51:41.723 [http-nio-8080-exec-2] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-16 10:51:41.723 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-16 10:54:13.322 [http-nio-8080-exec-4] INFO  c.u.controller.DepartmentController - Received request to fetch all departments
+2026-07-16 10:54:13.322 [http-nio-8080-exec-4] INFO  c.u.s.s.DepartmentServiceimpl - Fetching all departments
+2026-07-16 10:54:13.322 [http-nio-8080-exec-4] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-16 10:54:13.322 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-16 10:54:17.597 [http-nio-8080-exec-5] INFO  c.u.controller.CourseController - Received request to fetch all courses
+2026-07-16 10:54:17.601 [http-nio-8080-exec-5] INFO  c.u.s.s.CourseServiceimpl - Fetching all courses
+2026-07-16 10:54:17.602 [http-nio-8080-exec-5] INFO  c.u.r.r.CourseRepositoryimpl - Fetching all courses from database
+2026-07-16 10:54:17.602 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, credits, capacity, dept_id,professor_id, suggested_isbn, cover_url FROM courses]
+2026-07-16 10:54:22.211 [http-nio-8080-exec-6] INFO  c.u.controller.EnrollmentController - Received request to fetch all enrollments
+2026-07-16 10:54:22.211 [http-nio-8080-exec-6] INFO  c.u.s.s.EnrollmentServiceimpl - Fetching all enrollment details
+2026-07-16 10:54:22.211 [http-nio-8080-exec-6] INFO  c.u.r.r.EnrollmentRepositoryimpl - Fetching all enrollment details
+2026-07-16 10:54:22.211 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT s.id   AS student_id,
+       s.name AS student_name,
+       c.id   AS course_id,
+       c.name AS course_name
+FROM   enrollments e
+JOIN   students s ON e.student_id = s.id
+JOIN   courses  c ON e.course_id  = c.id
+]
+2026-07-16 11:02:07.207 [http-nio-8080-exec-9] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-16 11:02:07.208 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-16 11:02:07.216 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:02:07.217 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:02:07.235 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:02:07.235 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:02:07.237 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:02:07.237 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:02:07.238 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:02:07.238 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:02:07.239 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:02:07.239 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:02:07.241 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:02:07.241 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:02:07.242 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:02:07.243 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:02:07.244 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:02:07.244 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:02:07.244 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:02:07.245 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:02:07.245 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:02:07.246 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:02:07.246 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:02:07.246 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:02:07.247 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:02:07.247 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:02:07.248 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:02:07.248 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:02:07.249 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:02:07.249 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:02:07.250 [http-nio-8080-exec-9] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-16 11:02:08.758 [http-nio-8080-exec-8] INFO  c.u.controller.DepartmentController - Received request to fetch all departments
+2026-07-16 11:02:08.759 [http-nio-8080-exec-8] INFO  c.u.s.s.DepartmentServiceimpl - Fetching all departments
+2026-07-16 11:02:08.759 [http-nio-8080-exec-8] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-16 11:02:08.759 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-16 11:02:10.574 [http-nio-8080-exec-10] INFO  c.u.controller.CourseController - Received request to fetch all courses
+2026-07-16 11:02:10.574 [http-nio-8080-exec-10] INFO  c.u.s.s.CourseServiceimpl - Fetching all courses
+2026-07-16 11:02:10.574 [http-nio-8080-exec-10] INFO  c.u.r.r.CourseRepositoryimpl - Fetching all courses from database
+2026-07-16 11:02:10.574 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, credits, capacity, dept_id,professor_id, suggested_isbn, cover_url FROM courses]
+2026-07-16 11:02:12.061 [http-nio-8080-exec-1] INFO  c.u.controller.EnrollmentController - Received request to fetch all enrollments
+2026-07-16 11:02:12.062 [http-nio-8080-exec-1] INFO  c.u.s.s.EnrollmentServiceimpl - Fetching all enrollment details
+2026-07-16 11:02:12.062 [http-nio-8080-exec-1] INFO  c.u.r.r.EnrollmentRepositoryimpl - Fetching all enrollment details
+2026-07-16 11:02:12.062 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT s.id   AS student_id,
+       s.name AS student_name,
+       c.id   AS course_id,
+       c.name AS course_name
+FROM   enrollments e
+JOIN   students s ON e.student_id = s.id
+JOIN   courses  c ON e.course_id  = c.id
+]
+2026-07-16 11:04:34.533 [http-nio-8080-exec-3] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-16 11:04:34.533 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-16 11:04:34.535 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:04:34.535 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:04:34.537 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:04:34.537 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:04:34.538 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:04:34.538 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:04:34.539 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:04:34.539 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:04:34.540 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:04:34.540 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:04:34.541 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:04:34.541 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:04:34.542 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:04:34.542 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:04:34.543 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:04:34.543 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:04:34.544 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:04:34.544 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:04:34.544 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:04:34.545 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:04:34.545 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:04:34.545 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:04:34.546 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:04:34.546 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:04:34.546 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:04:34.547 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:04:34.547 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:04:34.547 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:04:34.548 [http-nio-8080-exec-3] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-16 11:11:48.495 [http-nio-8080-exec-5] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-16 11:11:48.496 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-16 11:11:48.498 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:11:48.498 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:11:48.499 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:11:48.499 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:11:48.500 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:11:48.500 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:11:48.500 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:11:48.501 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:11:48.501 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:11:48.501 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:11:48.502 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:11:48.502 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:11:48.503 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:11:48.503 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:11:48.504 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:11:48.504 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:11:48.504 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:11:48.505 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:11:48.505 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:11:48.505 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:11:48.506 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:11:48.506 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:11:48.507 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:11:48.508 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:11:48.508 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:11:48.508 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:11:48.509 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 11:11:48.509 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-16 11:11:48.510 [http-nio-8080-exec-5] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-16 11:11:55.837 [http-nio-8080-exec-6] INFO  c.u.controller.DepartmentController - Received request to fetch all departments
+2026-07-16 11:11:55.837 [http-nio-8080-exec-6] INFO  c.u.s.s.DepartmentServiceimpl - Fetching all departments
+2026-07-16 11:11:55.837 [http-nio-8080-exec-6] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-16 11:11:55.837 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-16 11:12:26.079 [http-nio-8080-exec-9] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Failure in @ExceptionHandler com.unigraph.exception.GlobalExceptionHandler#handleValidation(MethodArgumentNotValidException)
+org.springframework.http.converter.HttpMessageConversionException: Type definition error: [simple type, class java.time.LocalDateTime]
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.writeInternal(AbstractJackson2HttpMessageConverter.java:489)
+	at org.springframework.http.converter.AbstractGenericHttpMessageConverter.write(AbstractGenericHttpMessageConverter.java:114)
+	at org.springframework.web.servlet.mvc.method.annotation.AbstractMessageConverterMethodProcessor.writeWithMessageConverters(AbstractMessageConverterMethodProcessor.java:297)
+	at org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor.handleReturnValue(HttpEntityMethodProcessor.java:245)
+	at org.springframework.web.method.support.HandlerMethodReturnValueHandlerComposite.handleReturnValue(HandlerMethodReturnValueHandlerComposite.java:78)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:136)
+	at org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver.doResolveHandlerMethodException(ExceptionHandlerExceptionResolver.java:432)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodExceptionResolver.doResolveException(AbstractHandlerMethodExceptionResolver.java:74)
+	at org.springframework.web.servlet.handler.AbstractHandlerExceptionResolver.resolveException(AbstractHandlerExceptionResolver.java:161)
+	at org.springframework.web.servlet.handler.HandlerExceptionResolverComposite.resolveException(HandlerExceptionResolverComposite.java:80)
+	at org.springframework.web.servlet.DispatcherServlet.processHandlerException(DispatcherServlet.java:1357)
+	at org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1160)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1106)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: com.fasterxml.jackson.databind.exc.InvalidDefinitionException: Java 8 date/time type `java.time.LocalDateTime` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: com.unigraph.model.ValidationErrorResponse["timestamp"])
+	at com.fasterxml.jackson.databind.exc.InvalidDefinitionException.from(InvalidDefinitionException.java:77)
+	at com.fasterxml.jackson.databind.SerializerProvider.reportBadDefinition(SerializerProvider.java:1308)
+	at com.fasterxml.jackson.databind.ser.impl.UnsupportedTypeSerializer.serialize(UnsupportedTypeSerializer.java:35)
+	at com.fasterxml.jackson.databind.ser.BeanPropertyWriter.serializeAsField(BeanPropertyWriter.java:732)
+	at com.fasterxml.jackson.databind.ser.std.BeanSerializerBase.serializeFields(BeanSerializerBase.java:772)
+	at com.fasterxml.jackson.databind.ser.BeanSerializer.serialize(BeanSerializer.java:178)
+	at com.fasterxml.jackson.databind.ser.DefaultSerializerProvider._serialize(DefaultSerializerProvider.java:479)
+	at com.fasterxml.jackson.databind.ser.DefaultSerializerProvider.serializeValue(DefaultSerializerProvider.java:318)
+	at com.fasterxml.jackson.databind.ObjectWriter$Prefetch.serialize(ObjectWriter.java:1572)
+	at com.fasterxml.jackson.databind.ObjectWriter.writeValue(ObjectWriter.java:1061)
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.writeInternal(AbstractJackson2HttpMessageConverter.java:483)
+	... 51 common frames omitted
+2026-07-16 11:12:26.087 [http-nio-8080-exec-9] WARN  o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.unigraph.model.ApiResponse> com.unigraph.controller.DepartmentController.create(com.unigraph.model.Department): [Field error in object 'department' on field 'head': rejected value [null]; codes [NotBlank.department.head,NotBlank.head,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [department.head,head]; arguments []; default message [head]]; default message [Department head is required]] ]
+2026-07-16 11:19:39.442 [http-nio-8080-exec-8] INFO  c.u.controller.DepartmentController - Received request to fetch all departments
+2026-07-16 11:19:39.442 [http-nio-8080-exec-8] INFO  c.u.s.s.DepartmentServiceimpl - Fetching all departments
+2026-07-16 11:19:39.442 [http-nio-8080-exec-8] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-16 11:19:39.442 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-16 11:21:26.344 [http-nio-8080-exec-1] INFO  c.u.controller.DepartmentController - Received request to create department with name=MCA
+2026-07-16 11:21:26.358 [http-nio-8080-exec-1] INFO  c.u.s.s.DepartmentServiceimpl - Creating department with name: MCA
+2026-07-16 11:21:26.358 [http-nio-8080-exec-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Creating department: MCA
+2026-07-16 11:21:26.359 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL update
+2026-07-16 11:21:26.360 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO departments (name, head) VALUES (?, ?)]
+2026-07-16 11:21:26.415 [http-nio-8080-exec-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Department created successfully
+2026-07-16 11:21:26.415 [http-nio-8080-exec-1] INFO  c.u.s.s.DepartmentServiceimpl - Department created successfully with id: 1
+2026-07-16 11:21:26.441 [http-nio-8080-exec-2] INFO  c.u.controller.DepartmentController - Received request to fetch all departments
+2026-07-16 11:21:26.441 [http-nio-8080-exec-2] INFO  c.u.s.s.DepartmentServiceimpl - Fetching all departments
+2026-07-16 11:21:26.441 [http-nio-8080-exec-2] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-16 11:21:26.441 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-16 11:23:34.828 [http-nio-8080-exec-4] INFO  c.u.controller.DepartmentController - Received request to fetch all departments
+2026-07-16 11:23:34.829 [http-nio-8080-exec-4] INFO  c.u.s.s.DepartmentServiceimpl - Fetching all departments
+2026-07-16 11:23:34.829 [http-nio-8080-exec-4] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-16 11:23:34.829 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-16 11:24:51.778 [http-nio-8080-exec-6] INFO  c.u.controller.DepartmentController - Received request to fetch all departments
+2026-07-16 11:24:51.779 [http-nio-8080-exec-6] INFO  c.u.s.s.DepartmentServiceimpl - Fetching all departments
+2026-07-16 11:24:51.779 [http-nio-8080-exec-6] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-16 11:24:51.779 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-16 11:28:13.391 [http-nio-8080-exec-9] INFO  c.u.controller.CourseController - Received request to fetch all courses
+2026-07-16 11:28:13.391 [http-nio-8080-exec-9] INFO  c.u.s.s.CourseServiceimpl - Fetching all courses
+2026-07-16 11:28:13.392 [http-nio-8080-exec-9] INFO  c.u.r.r.CourseRepositoryimpl - Fetching all courses from database
+2026-07-16 11:28:13.392 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, credits, capacity, dept_id,professor_id, suggested_isbn, cover_url FROM courses]
+2026-07-16 11:28:37.021 [http-nio-8080-exec-8] INFO  c.u.controller.DepartmentController - Received request to fetch all departments
+2026-07-16 11:28:37.021 [http-nio-8080-exec-8] INFO  c.u.s.s.DepartmentServiceimpl - Fetching all departments
+2026-07-16 11:28:37.021 [http-nio-8080-exec-8] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-16 11:28:37.021 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-16 11:29:21.057 [http-nio-8080-exec-1] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Failure in @ExceptionHandler com.unigraph.exception.GlobalExceptionHandler#handleGeneric(Exception)
+org.springframework.http.converter.HttpMessageConversionException: Type definition error: [simple type, class java.time.LocalDateTime]
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.writeInternal(AbstractJackson2HttpMessageConverter.java:489)
+	at org.springframework.http.converter.AbstractGenericHttpMessageConverter.write(AbstractGenericHttpMessageConverter.java:114)
+	at org.springframework.web.servlet.mvc.method.annotation.AbstractMessageConverterMethodProcessor.writeWithMessageConverters(AbstractMessageConverterMethodProcessor.java:297)
+	at org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor.handleReturnValue(HttpEntityMethodProcessor.java:245)
+	at org.springframework.web.method.support.HandlerMethodReturnValueHandlerComposite.handleReturnValue(HandlerMethodReturnValueHandlerComposite.java:78)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:136)
+	at org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver.doResolveHandlerMethodException(ExceptionHandlerExceptionResolver.java:432)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodExceptionResolver.doResolveException(AbstractHandlerMethodExceptionResolver.java:74)
+	at org.springframework.web.servlet.handler.AbstractHandlerExceptionResolver.resolveException(AbstractHandlerExceptionResolver.java:161)
+	at org.springframework.web.servlet.handler.HandlerExceptionResolverComposite.resolveException(HandlerExceptionResolverComposite.java:80)
+	at org.springframework.web.servlet.DispatcherServlet.processHandlerException(DispatcherServlet.java:1357)
+	at org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1160)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1106)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: com.fasterxml.jackson.databind.exc.InvalidDefinitionException: Java 8 date/time type `java.time.LocalDateTime` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: com.unigraph.exception.ErrorResponse["timestamp"])
+	at com.fasterxml.jackson.databind.exc.InvalidDefinitionException.from(InvalidDefinitionException.java:77)
+	at com.fasterxml.jackson.databind.SerializerProvider.reportBadDefinition(SerializerProvider.java:1308)
+	at com.fasterxml.jackson.databind.ser.impl.UnsupportedTypeSerializer.serialize(UnsupportedTypeSerializer.java:35)
+	at com.fasterxml.jackson.databind.ser.BeanPropertyWriter.serializeAsField(BeanPropertyWriter.java:732)
+	at com.fasterxml.jackson.databind.ser.std.BeanSerializerBase.serializeFields(BeanSerializerBase.java:772)
+	at com.fasterxml.jackson.databind.ser.BeanSerializer.serialize(BeanSerializer.java:178)
+	at com.fasterxml.jackson.databind.ser.DefaultSerializerProvider._serialize(DefaultSerializerProvider.java:479)
+	at com.fasterxml.jackson.databind.ser.DefaultSerializerProvider.serializeValue(DefaultSerializerProvider.java:318)
+	at com.fasterxml.jackson.databind.ObjectWriter$Prefetch.serialize(ObjectWriter.java:1572)
+	at com.fasterxml.jackson.databind.ObjectWriter.writeValue(ObjectWriter.java:1061)
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.writeInternal(AbstractJackson2HttpMessageConverter.java:483)
+	... 51 common frames omitted
+2026-07-16 11:29:21.060 [http-nio-8080-exec-1] WARN  o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' is not supported]
+2026-07-16 12:43:53.046 [http-nio-8080-exec-3] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Failure in @ExceptionHandler com.unigraph.exception.GlobalExceptionHandler#handleGeneric(Exception)
+org.springframework.http.converter.HttpMessageConversionException: Type definition error: [simple type, class java.time.LocalDateTime]
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.writeInternal(AbstractJackson2HttpMessageConverter.java:489)
+	at org.springframework.http.converter.AbstractGenericHttpMessageConverter.write(AbstractGenericHttpMessageConverter.java:114)
+	at org.springframework.web.servlet.mvc.method.annotation.AbstractMessageConverterMethodProcessor.writeWithMessageConverters(AbstractMessageConverterMethodProcessor.java:297)
+	at org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor.handleReturnValue(HttpEntityMethodProcessor.java:245)
+	at org.springframework.web.method.support.HandlerMethodReturnValueHandlerComposite.handleReturnValue(HandlerMethodReturnValueHandlerComposite.java:78)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:136)
+	at org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver.doResolveHandlerMethodException(ExceptionHandlerExceptionResolver.java:432)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodExceptionResolver.doResolveException(AbstractHandlerMethodExceptionResolver.java:74)
+	at org.springframework.web.servlet.handler.AbstractHandlerExceptionResolver.resolveException(AbstractHandlerExceptionResolver.java:161)
+	at org.springframework.web.servlet.handler.HandlerExceptionResolverComposite.resolveException(HandlerExceptionResolverComposite.java:80)
+	at org.springframework.web.servlet.DispatcherServlet.processHandlerException(DispatcherServlet.java:1357)
+	at org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1160)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1106)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: com.fasterxml.jackson.databind.exc.InvalidDefinitionException: Java 8 date/time type `java.time.LocalDateTime` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: com.unigraph.exception.ErrorResponse["timestamp"])
+	at com.fasterxml.jackson.databind.exc.InvalidDefinitionException.from(InvalidDefinitionException.java:77)
+	at com.fasterxml.jackson.databind.SerializerProvider.reportBadDefinition(SerializerProvider.java:1308)
+	at com.fasterxml.jackson.databind.ser.impl.UnsupportedTypeSerializer.serialize(UnsupportedTypeSerializer.java:35)
+	at com.fasterxml.jackson.databind.ser.BeanPropertyWriter.serializeAsField(BeanPropertyWriter.java:732)
+	at com.fasterxml.jackson.databind.ser.std.BeanSerializerBase.serializeFields(BeanSerializerBase.java:772)
+	at com.fasterxml.jackson.databind.ser.BeanSerializer.serialize(BeanSerializer.java:178)
+	at com.fasterxml.jackson.databind.ser.DefaultSerializerProvider._serialize(DefaultSerializerProvider.java:479)
+	at com.fasterxml.jackson.databind.ser.DefaultSerializerProvider.serializeValue(DefaultSerializerProvider.java:318)
+	at com.fasterxml.jackson.databind.ObjectWriter$Prefetch.serialize(ObjectWriter.java:1572)
+	at com.fasterxml.jackson.databind.ObjectWriter.writeValue(ObjectWriter.java:1061)
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.writeInternal(AbstractJackson2HttpMessageConverter.java:483)
+	... 51 common frames omitted
+2026-07-16 12:43:53.091 [http-nio-8080-exec-3] WARN  o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported]
+2026-07-16 12:48:18.396 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-07-16 12:48:18.415 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-07-16 12:50:46.488 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-16 12:50:46.550 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 32052 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-07-16 12:50:46.551 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-07-16 12:50:46.552 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-16 12:50:48.593 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-16 12:50:48.604 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-16 12:50:48.609 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-16 12:50:48.609 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-07-16 12:50:48.723 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-16 12:50:48.725 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2108 ms
+2026-07-16 12:50:49.600 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-07-16 12:50:49.617 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 3.795 seconds (process running for 4.413)
+2026-07-16 12:51:08.599 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-16 12:51:08.663 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 32572 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-07-16 12:51:08.664 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-07-16 12:51:08.665 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-16 12:51:10.548 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-16 12:51:10.557 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-16 12:51:10.559 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-16 12:51:10.560 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-07-16 12:51:10.635 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-16 12:51:10.636 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1909 ms
+2026-07-16 12:51:11.293 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-07-16 12:51:11.315 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-07-16 12:51:11.333 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 3.416 seconds (process running for 3.921)
+2026-07-16 12:52:00.296 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-16 12:52:00.334 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 25220 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-07-16 12:52:00.334 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-07-16 12:52:00.335 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-16 12:52:01.539 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-16 12:52:01.546 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-16 12:52:01.547 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-16 12:52:01.547 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-07-16 12:52:01.622 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-16 12:52:01.623 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1243 ms
+2026-07-16 12:52:02.353 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-07-16 12:52:02.391 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-07-16 12:52:02.414 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 2.59 seconds (process running for 3.004)
+2026-07-16 12:52:30.016 [scheduling-1] INFO  c.u.s.s.DepartmentServiceimpl - Building report for all departments
+2026-07-16 12:52:30.017 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-16 12:52:30.018 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-16 12:52:30.035 [scheduling-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-16 12:52:30.199 [scheduling-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@20b2f111
+2026-07-16 12:52:30.200 [scheduling-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-16 12:52:30.278 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 1
+2026-07-16 12:52:30.279 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 12:52:30.279 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.280 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 12:52:30.309 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 1
+2026-07-16 12:52:30.309 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.309 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.330 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 1
+2026-07-16 12:52:30.331 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.331 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.337 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 2
+2026-07-16 12:52:30.338 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.338 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.339 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 2
+2026-07-16 12:52:30.339 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.339 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.340 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 4
+2026-07-16 12:52:30.340 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.340 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.342 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 4
+2026-07-16 12:52:30.342 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.342 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.344 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 5
+2026-07-16 12:52:30.345 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.345 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.345 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 5
+2026-07-16 12:52:30.345 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.345 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.347 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 6
+2026-07-16 12:52:30.347 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.348 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.349 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 6
+2026-07-16 12:52:30.349 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.349 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.351 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 7
+2026-07-16 12:52:30.351 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.351 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.352 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 7
+2026-07-16 12:52:30.352 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.352 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.353 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 8
+2026-07-16 12:52:30.353 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.353 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.353 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 8
+2026-07-16 12:52:30.354 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.354 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.354 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 9
+2026-07-16 12:52:30.354 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.354 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.355 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 9
+2026-07-16 12:52:30.356 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.356 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.356 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 10
+2026-07-16 12:52:30.356 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.358 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.360 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 10
+2026-07-16 12:52:30.360 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.360 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.361 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 11
+2026-07-16 12:52:30.361 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.361 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.362 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 11
+2026-07-16 12:52:30.362 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.362 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.363 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 12
+2026-07-16 12:52:30.363 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.363 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.363 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 12
+2026-07-16 12:52:30.363 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.363 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.364 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 16
+2026-07-16 12:52:30.364 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.364 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.364 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 16
+2026-07-16 12:52:30.365 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.365 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.367 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 2
+2026-07-16 12:52:30.367 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 12:52:30.367 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.367 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 12:52:30.367 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 3
+2026-07-16 12:52:30.367 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.367 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.368 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 3
+2026-07-16 12:52:30.368 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.368 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.369 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 3
+2026-07-16 12:52:30.369 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 12:52:30.369 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.369 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 12:52:30.370 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 17
+2026-07-16 12:52:30.370 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.370 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.370 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 17
+2026-07-16 12:52:30.370 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.370 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.371 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 4
+2026-07-16 12:52:30.371 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 12:52:30.371 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.371 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 12:52:30.371 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 13
+2026-07-16 12:52:30.372 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.372 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.372 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 13
+2026-07-16 12:52:30.372 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.372 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.373 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 14
+2026-07-16 12:52:30.373 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.373 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.374 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 14
+2026-07-16 12:52:30.374 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.374 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.375 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 15
+2026-07-16 12:52:30.375 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.375 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:52:30.375 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 15
+2026-07-16 12:52:30.375 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.375 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:52:30.376 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 5
+2026-07-16 12:52:30.376 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 12:52:30.376 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:52:30.376 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 12:52:30.570 [scheduling-1] INFO  com.unigraph.mail.ReportFileService - Saved generated report to C:\Java\Java-Project\UniGraph\.\generated-reports\weekly-report_2026-07-16_1252.csv
+2026-07-16 12:52:30.573 [scheduling-1] INFO  com.unigraph.mail.ReportFileService - Saved generated PDF report to C:\Java\Java-Project\UniGraph\.\generated-reports\weekly-report_2026-07-16_1252.pdf
+2026-07-16 12:52:48.312 [scheduling-1] INFO  com.unigraph.mail.ReportMailService - Report email sent to [dept-head@mailinator.com,management@mailinator.com] — subject: Academic Report Summary — Weekly (16 Jul 2026)
+2026-07-16 12:52:48.312 [scheduling-1] INFO  c.u.s.DepartmentReportScheduler - Weekly summary sent to management (CSV + PDF).
+2026-07-16 12:58:04.515 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-07-16 12:58:04.517 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-07-16 12:58:50.023 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-16 12:58:50.065 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 14948 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-07-16 12:58:50.066 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-07-16 12:58:50.066 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-16 12:58:51.352 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-16 12:58:51.360 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-16 12:58:51.363 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-16 12:58:51.363 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-07-16 12:58:51.451 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-16 12:58:51.452 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1336 ms
+2026-07-16 12:58:51.971 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-07-16 12:58:51.990 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-07-16 12:58:52.000 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 2.469 seconds (process running for 2.914)
+2026-07-16 12:59:27.334 [http-nio-8080-exec-2] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-16 12:59:27.335 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-07-16 12:59:27.337 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-07-16 12:59:27.426 [http-nio-8080-exec-2] INFO  c.u.controller.DepartmentController - Received request to fetch all departments
+2026-07-16 12:59:27.427 [http-nio-8080-exec-2] INFO  c.u.s.s.DepartmentServiceimpl - Fetching all departments
+2026-07-16 12:59:27.429 [http-nio-8080-exec-2] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-16 12:59:27.431 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-16 12:59:27.442 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-16 12:59:27.873 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5c8c8447
+2026-07-16 12:59:27.878 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-16 12:59:30.015 [scheduling-1] INFO  c.u.s.s.DepartmentServiceimpl - Building report for all departments
+2026-07-16 12:59:30.015 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-16 12:59:30.015 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-16 12:59:30.020 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 1
+2026-07-16 12:59:30.020 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 12:59:30.025 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.026 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 12:59:30.072 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 1
+2026-07-16 12:59:30.072 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.072 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.077 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 1
+2026-07-16 12:59:30.080 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.081 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.090 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 2
+2026-07-16 12:59:30.091 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.091 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.094 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 2
+2026-07-16 12:59:30.095 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.095 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.097 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 4
+2026-07-16 12:59:30.098 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.098 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.101 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 4
+2026-07-16 12:59:30.102 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.102 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.104 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 5
+2026-07-16 12:59:30.105 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.105 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.106 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 5
+2026-07-16 12:59:30.107 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.107 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.109 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 6
+2026-07-16 12:59:30.109 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.110 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.111 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 6
+2026-07-16 12:59:30.111 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.111 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.113 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 7
+2026-07-16 12:59:30.113 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.113 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.115 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 7
+2026-07-16 12:59:30.115 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.115 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.118 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 8
+2026-07-16 12:59:30.118 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.118 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.120 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 8
+2026-07-16 12:59:30.121 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.121 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.123 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 9
+2026-07-16 12:59:30.124 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.124 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.126 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 9
+2026-07-16 12:59:30.126 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.126 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.127 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 10
+2026-07-16 12:59:30.128 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.128 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.131 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 10
+2026-07-16 12:59:30.132 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.132 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.135 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 11
+2026-07-16 12:59:30.135 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.135 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.137 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 11
+2026-07-16 12:59:30.137 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.137 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.138 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 12
+2026-07-16 12:59:30.139 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.139 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.140 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 12
+2026-07-16 12:59:30.141 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.141 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.142 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 16
+2026-07-16 12:59:30.143 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.143 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.145 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 16
+2026-07-16 12:59:30.145 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.145 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.149 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 2
+2026-07-16 12:59:30.150 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 12:59:30.150 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.150 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 12:59:30.153 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 3
+2026-07-16 12:59:30.153 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.153 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.155 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 3
+2026-07-16 12:59:30.155 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.156 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.157 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 3
+2026-07-16 12:59:30.158 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 12:59:30.158 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.158 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 12:59:30.160 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 17
+2026-07-16 12:59:30.161 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.161 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.163 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 17
+2026-07-16 12:59:30.163 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.163 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.164 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 4
+2026-07-16 12:59:30.164 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 12:59:30.165 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.165 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 12:59:30.167 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 13
+2026-07-16 12:59:30.168 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.168 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.171 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 13
+2026-07-16 12:59:30.171 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.171 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.173 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 14
+2026-07-16 12:59:30.174 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.174 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.177 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 14
+2026-07-16 12:59:30.177 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.177 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.179 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 15
+2026-07-16 12:59:30.179 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.179 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:30.181 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 15
+2026-07-16 12:59:30.181 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.181 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:30.184 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 5
+2026-07-16 12:59:30.184 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 12:59:30.184 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:30.184 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 12:59:30.604 [scheduling-1] INFO  com.unigraph.mail.ReportFileService - Saved generated report to C:\Java\Java-Project\UniGraph\.\generated-reports\monthly-report_2026-07-16_1259.csv
+2026-07-16 12:59:30.607 [scheduling-1] INFO  com.unigraph.mail.ReportFileService - Saved generated PDF report to C:\Java\Java-Project\UniGraph\.\generated-reports\monthly-report_2026-07-16_1259.pdf
+2026-07-16 12:59:32.418 [http-nio-8080-exec-3] INFO  c.u.controller.CourseController - Received request to fetch all courses
+2026-07-16 12:59:32.423 [http-nio-8080-exec-3] INFO  c.u.s.s.CourseServiceimpl - Fetching all courses
+2026-07-16 12:59:32.425 [http-nio-8080-exec-3] INFO  c.u.r.r.CourseRepositoryimpl - Fetching all courses from database
+2026-07-16 12:59:32.425 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, credits, capacity, dept_id,professor_id, suggested_isbn, cover_url FROM courses]
+2026-07-16 12:59:41.586 [http-nio-8080-exec-1] INFO  c.u.controller.EnrollmentController - Received request to fetch all enrollments
+2026-07-16 12:59:41.586 [http-nio-8080-exec-1] INFO  c.u.s.s.EnrollmentServiceimpl - Fetching all enrollment details
+2026-07-16 12:59:41.586 [http-nio-8080-exec-1] INFO  c.u.r.r.EnrollmentRepositoryimpl - Fetching all enrollment details
+2026-07-16 12:59:41.586 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT s.id   AS student_id,
+       s.name AS student_name,
+       c.id   AS course_id,
+       c.name AS course_name
+FROM   enrollments e
+JOIN   students s ON e.student_id = s.id
+JOIN   courses  c ON e.course_id  = c.id
+]
+2026-07-16 12:59:47.832 [scheduling-1] INFO  com.unigraph.mail.ReportMailService - Report email sent to [dept-head@mailinator.com,management@mailinator.com,ponvasanth.rangasamy@isteer.com] — subject: Academic Report Summary — Monthly (16 Jul 2026)
+2026-07-16 12:59:47.833 [scheduling-1] INFO  c.u.s.DepartmentReportScheduler - Monthly summary sent to management (CSV + PDF).
+2026-07-16 12:59:47.834 [scheduling-1] INFO  c.u.s.s.DepartmentServiceimpl - Building report for deptId: 1
+2026-07-16 12:59:47.834 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching department with id: 1
+2026-07-16 12:59:47.834 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.834 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, head FROM departments WHERE id = ?]
+2026-07-16 12:59:47.849 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 1
+2026-07-16 12:59:47.850 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 12:59:47.850 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.850 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 12:59:47.852 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 1
+2026-07-16 12:59:47.852 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.852 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:47.854 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 1
+2026-07-16 12:59:47.854 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.854 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:47.855 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 2
+2026-07-16 12:59:47.855 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.855 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:47.856 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 2
+2026-07-16 12:59:47.857 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.857 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:47.858 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 4
+2026-07-16 12:59:47.858 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.858 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:47.860 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 4
+2026-07-16 12:59:47.860 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.860 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:47.862 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 5
+2026-07-16 12:59:47.862 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.862 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:47.863 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 5
+2026-07-16 12:59:47.863 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.863 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:47.864 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 6
+2026-07-16 12:59:47.864 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.864 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:47.865 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 6
+2026-07-16 12:59:47.865 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.865 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:47.866 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 7
+2026-07-16 12:59:47.867 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.867 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:47.868 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 7
+2026-07-16 12:59:47.869 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.869 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:47.869 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 8
+2026-07-16 12:59:47.869 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.870 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:47.872 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 8
+2026-07-16 12:59:47.872 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.872 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:47.874 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 9
+2026-07-16 12:59:47.874 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.874 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:47.876 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 9
+2026-07-16 12:59:47.876 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.876 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:47.877 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 10
+2026-07-16 12:59:47.877 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.877 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:47.878 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 10
+2026-07-16 12:59:47.878 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.878 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:47.879 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 11
+2026-07-16 12:59:47.879 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.879 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:47.880 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 11
+2026-07-16 12:59:47.880 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.880 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:47.881 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 12
+2026-07-16 12:59:47.881 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.881 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:47.881 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 12
+2026-07-16 12:59:47.881 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.881 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 12:59:47.883 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 16
+2026-07-16 12:59:47.883 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.883 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 12:59:47.884 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 16
+2026-07-16 12:59:47.884 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 12:59:47.884 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:03.956 [scheduling-1] INFO  com.unigraph.mail.ReportMailService - Report email sent to [cs-head@mailinator.com] — subject: Computer Science Report — Monthly (16 Jul 2026)
+2026-07-16 13:00:03.956 [scheduling-1] INFO  c.u.s.s.DepartmentServiceimpl - Building report for deptId: 2
+2026-07-16 13:00:03.956 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching department with id: 2
+2026-07-16 13:00:03.956 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:03.957 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, head FROM departments WHERE id = ?]
+2026-07-16 13:00:03.958 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 2
+2026-07-16 13:00:03.958 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 13:00:03.958 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:03.958 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 13:00:03.959 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 3
+2026-07-16 13:00:03.959 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:03.959 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:03.960 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 3
+2026-07-16 13:00:03.960 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:03.960 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.648 [scheduling-1] INFO  com.unigraph.mail.ReportMailService - Report email sent to [ece-head@mailinator.com] — subject: Electronics Report — Monthly (16 Jul 2026)
+2026-07-16 13:00:19.650 [scheduling-1] INFO  c.u.s.s.DepartmentServiceimpl - Building report for all departments
+2026-07-16 13:00:19.650 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-16 13:00:19.650 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-16 13:00:19.653 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 1
+2026-07-16 13:00:19.653 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 13:00:19.653 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.653 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 13:00:19.654 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 1
+2026-07-16 13:00:19.654 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.654 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.664 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 1
+2026-07-16 13:00:19.664 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.664 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.665 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 2
+2026-07-16 13:00:19.665 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.665 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.665 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 2
+2026-07-16 13:00:19.665 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.665 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.666 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 4
+2026-07-16 13:00:19.666 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.666 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.666 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 4
+2026-07-16 13:00:19.667 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.667 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.667 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 5
+2026-07-16 13:00:19.667 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.667 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.668 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 5
+2026-07-16 13:00:19.668 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.668 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.669 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 6
+2026-07-16 13:00:19.669 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.669 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.669 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 6
+2026-07-16 13:00:19.670 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.670 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.670 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 7
+2026-07-16 13:00:19.670 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.670 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.671 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 7
+2026-07-16 13:00:19.671 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.671 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.671 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 8
+2026-07-16 13:00:19.671 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.671 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.672 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 8
+2026-07-16 13:00:19.672 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.672 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.672 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 9
+2026-07-16 13:00:19.672 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.672 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.673 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 9
+2026-07-16 13:00:19.673 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.673 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.673 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 10
+2026-07-16 13:00:19.673 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.673 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.673 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 10
+2026-07-16 13:00:19.673 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.673 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.674 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 11
+2026-07-16 13:00:19.674 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.674 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.675 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 11
+2026-07-16 13:00:19.675 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.675 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.675 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 12
+2026-07-16 13:00:19.675 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.675 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.676 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 12
+2026-07-16 13:00:19.676 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.676 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.676 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 16
+2026-07-16 13:00:19.676 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.676 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.677 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 16
+2026-07-16 13:00:19.677 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.677 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.677 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 2
+2026-07-16 13:00:19.677 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 13:00:19.677 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.677 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 13:00:19.678 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 3
+2026-07-16 13:00:19.678 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.678 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.679 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 3
+2026-07-16 13:00:19.679 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.679 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.679 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 3
+2026-07-16 13:00:19.679 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 13:00:19.679 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.679 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 13:00:19.680 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 17
+2026-07-16 13:00:19.680 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.680 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.681 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 17
+2026-07-16 13:00:19.681 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.681 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.682 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 4
+2026-07-16 13:00:19.682 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 13:00:19.682 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.682 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 13:00:19.682 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 13
+2026-07-16 13:00:19.682 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.683 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.683 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 13
+2026-07-16 13:00:19.683 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.683 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.685 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 14
+2026-07-16 13:00:19.685 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.685 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.686 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 14
+2026-07-16 13:00:19.686 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.686 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.686 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching students for courseId: 15
+2026-07-16 13:00:19.686 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.686 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT s.id, s.name, s.email, s.mobile_number, s.parent_mobile_number, s.city, s.region, s.lat, s.lon FROM students s JOIN enrollments e ON s.id = e.student_id WHERE e.course_id = ?]
+2026-07-16 13:00:19.687 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Counting enrollments for courseId: 15
+2026-07-16 13:00:19.687 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.687 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM enrollments WHERE course_id = ?]
+2026-07-16 13:00:19.688 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching courses for deptId: 5
+2026-07-16 13:00:19.688 [scheduling-1] INFO  c.u.r.r.DepartmentRepositoryimpl - DepartmentRepositoryImpl.findCoursesByDeptId() called
+2026-07-16 13:00:19.688 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-16 13:00:19.688 [scheduling-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url FROM courses WHERE dept_id = ?]
+2026-07-16 13:00:19.699 [scheduling-1] INFO  com.unigraph.mail.ReportFileService - Saved generated report to C:\Java\Java-Project\UniGraph\.\generated-reports\weekly-report_2026-07-16_1300.csv
+2026-07-16 13:00:19.700 [scheduling-1] INFO  com.unigraph.mail.ReportFileService - Saved generated PDF report to C:\Java\Java-Project\UniGraph\.\generated-reports\weekly-report_2026-07-16_1300.pdf
+2026-07-16 13:00:36.111 [scheduling-1] INFO  com.unigraph.mail.ReportMailService - Report email sent to [dept-head@mailinator.com,management@mailinator.com,ponvasanth.rangasamy@isteer.com] — subject: Academic Report Summary — Weekly (16 Jul 2026)
+2026-07-16 13:00:36.111 [scheduling-1] INFO  c.u.s.DepartmentReportScheduler - Weekly summary sent to management (CSV + PDF).
+2026-07-16 13:01:21.489 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-07-16 13:01:21.497 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

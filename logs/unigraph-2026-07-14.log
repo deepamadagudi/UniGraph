@@ -1,0 +1,660 @@
+2026-07-14 10:45:06.695 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-14 10:45:06.748 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 32404 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-07-14 10:45:06.749 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-07-14 10:45:06.750 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-14 10:45:08.208 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-14 10:45:08.215 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-14 10:45:08.217 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-14 10:45:08.217 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-07-14 10:45:08.273 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-14 10:45:08.275 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1465 ms
+2026-07-14 10:45:08.490 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'reportTriggerController' defined in file [C:\Java\Java-Project\UniGraph\target\classes\com\unigraph\controller\ReportTriggerController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'departmentReportScheduler' defined in file [C:\Java\Java-Project\UniGraph\target\classes\com\unigraph\scheduler\DepartmentReportScheduler.class]: Unsatisfied dependency expressed through constructor parameter 0: No qualifying bean of type 'com.unigraph.model.report.DepartmentReport' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+2026-07-14 10:45:08.495 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-07-14 10:45:08.511 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-07-14 10:45:08.531 [main] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Parameter 0 of constructor in com.unigraph.scheduler.DepartmentReportScheduler required a bean of type 'com.unigraph.model.report.DepartmentReport' that could not be found.
+
+
+Action:
+
+Consider defining a bean of type 'com.unigraph.model.report.DepartmentReport' in your configuration.
+
+2026-07-14 12:17:01.740 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-14 12:17:01.774 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 12084 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-07-14 12:17:01.775 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-07-14 12:17:01.775 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-14 12:17:02.748 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-14 12:17:02.753 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-14 12:17:02.755 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-14 12:17:02.755 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-07-14 12:17:02.795 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-14 12:17:02.796 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 983 ms
+2026-07-14 12:17:03.177 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-07-14 12:17:03.192 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-07-14 12:17:03.202 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 1.859 seconds (process running for 2.296)
+2026-07-14 12:19:46.031 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-14 12:19:46.031 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-07-14 12:19:46.032 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-07-14 12:19:46.130 [http-nio-8080-exec-1] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Failure in @ExceptionHandler com.unigraph.exception.GlobalExceptionHandler#handleGeneric(Exception)
+org.springframework.http.converter.HttpMessageConversionException: Type definition error: [simple type, class java.time.LocalDateTime]
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.writeInternal(AbstractJackson2HttpMessageConverter.java:489)
+	at org.springframework.http.converter.AbstractGenericHttpMessageConverter.write(AbstractGenericHttpMessageConverter.java:114)
+	at org.springframework.web.servlet.mvc.method.annotation.AbstractMessageConverterMethodProcessor.writeWithMessageConverters(AbstractMessageConverterMethodProcessor.java:297)
+	at org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor.handleReturnValue(HttpEntityMethodProcessor.java:245)
+	at org.springframework.web.method.support.HandlerMethodReturnValueHandlerComposite.handleReturnValue(HandlerMethodReturnValueHandlerComposite.java:78)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:136)
+	at org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver.doResolveHandlerMethodException(ExceptionHandlerExceptionResolver.java:432)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodExceptionResolver.doResolveException(AbstractHandlerMethodExceptionResolver.java:74)
+	at org.springframework.web.servlet.handler.AbstractHandlerExceptionResolver.resolveException(AbstractHandlerExceptionResolver.java:161)
+	at org.springframework.web.servlet.handler.HandlerExceptionResolverComposite.resolveException(HandlerExceptionResolverComposite.java:80)
+	at org.springframework.web.servlet.DispatcherServlet.processHandlerException(DispatcherServlet.java:1357)
+	at org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1160)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1106)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: com.fasterxml.jackson.databind.exc.InvalidDefinitionException: Java 8 date/time type `java.time.LocalDateTime` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: com.unigraph.exception.ErrorResponse["timestamp"])
+	at com.fasterxml.jackson.databind.exc.InvalidDefinitionException.from(InvalidDefinitionException.java:77)
+	at com.fasterxml.jackson.databind.SerializerProvider.reportBadDefinition(SerializerProvider.java:1308)
+	at com.fasterxml.jackson.databind.ser.impl.UnsupportedTypeSerializer.serialize(UnsupportedTypeSerializer.java:35)
+	at com.fasterxml.jackson.databind.ser.BeanPropertyWriter.serializeAsField(BeanPropertyWriter.java:732)
+	at com.fasterxml.jackson.databind.ser.std.BeanSerializerBase.serializeFields(BeanSerializerBase.java:772)
+	at com.fasterxml.jackson.databind.ser.BeanSerializer.serialize(BeanSerializer.java:178)
+	at com.fasterxml.jackson.databind.ser.DefaultSerializerProvider._serialize(DefaultSerializerProvider.java:479)
+	at com.fasterxml.jackson.databind.ser.DefaultSerializerProvider.serializeValue(DefaultSerializerProvider.java:318)
+	at com.fasterxml.jackson.databind.ObjectWriter$Prefetch.serialize(ObjectWriter.java:1572)
+	at com.fasterxml.jackson.databind.ObjectWriter.writeValue(ObjectWriter.java:1061)
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.writeInternal(AbstractJackson2HttpMessageConverter.java:483)
+	... 51 common frames omitted
+2026-07-14 12:19:46.137 [http-nio-8080-exec-1] WARN  o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported]
+2026-07-14 12:19:57.973 [http-nio-8080-exec-4] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Failure in @ExceptionHandler com.unigraph.exception.GlobalExceptionHandler#handleGeneric(Exception)
+org.springframework.http.converter.HttpMessageConversionException: Type definition error: [simple type, class java.time.LocalDateTime]
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.writeInternal(AbstractJackson2HttpMessageConverter.java:489)
+	at org.springframework.http.converter.AbstractGenericHttpMessageConverter.write(AbstractGenericHttpMessageConverter.java:114)
+	at org.springframework.web.servlet.mvc.method.annotation.AbstractMessageConverterMethodProcessor.writeWithMessageConverters(AbstractMessageConverterMethodProcessor.java:297)
+	at org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor.handleReturnValue(HttpEntityMethodProcessor.java:245)
+	at org.springframework.web.method.support.HandlerMethodReturnValueHandlerComposite.handleReturnValue(HandlerMethodReturnValueHandlerComposite.java:78)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:136)
+	at org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver.doResolveHandlerMethodException(ExceptionHandlerExceptionResolver.java:432)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodExceptionResolver.doResolveException(AbstractHandlerMethodExceptionResolver.java:74)
+	at org.springframework.web.servlet.handler.AbstractHandlerExceptionResolver.resolveException(AbstractHandlerExceptionResolver.java:161)
+	at org.springframework.web.servlet.handler.HandlerExceptionResolverComposite.resolveException(HandlerExceptionResolverComposite.java:80)
+	at org.springframework.web.servlet.DispatcherServlet.processHandlerException(DispatcherServlet.java:1357)
+	at org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1160)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1106)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: com.fasterxml.jackson.databind.exc.InvalidDefinitionException: Java 8 date/time type `java.time.LocalDateTime` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: com.unigraph.exception.ErrorResponse["timestamp"])
+	at com.fasterxml.jackson.databind.exc.InvalidDefinitionException.from(InvalidDefinitionException.java:77)
+	at com.fasterxml.jackson.databind.SerializerProvider.reportBadDefinition(SerializerProvider.java:1308)
+	at com.fasterxml.jackson.databind.ser.impl.UnsupportedTypeSerializer.serialize(UnsupportedTypeSerializer.java:35)
+	at com.fasterxml.jackson.databind.ser.BeanPropertyWriter.serializeAsField(BeanPropertyWriter.java:732)
+	at com.fasterxml.jackson.databind.ser.std.BeanSerializerBase.serializeFields(BeanSerializerBase.java:772)
+	at com.fasterxml.jackson.databind.ser.BeanSerializer.serialize(BeanSerializer.java:178)
+	at com.fasterxml.jackson.databind.ser.DefaultSerializerProvider._serialize(DefaultSerializerProvider.java:479)
+	at com.fasterxml.jackson.databind.ser.DefaultSerializerProvider.serializeValue(DefaultSerializerProvider.java:318)
+	at com.fasterxml.jackson.databind.ObjectWriter$Prefetch.serialize(ObjectWriter.java:1572)
+	at com.fasterxml.jackson.databind.ObjectWriter.writeValue(ObjectWriter.java:1061)
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.writeInternal(AbstractJackson2HttpMessageConverter.java:483)
+	... 51 common frames omitted
+2026-07-14 12:19:57.973 [http-nio-8080-exec-4] WARN  o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported]
+2026-07-14 12:20:28.244 [http-nio-8080-exec-3] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-14 12:20:28.246 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-14 12:20:28.252 [http-nio-8080-exec-3] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-14 12:20:28.563 [http-nio-8080-exec-3] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6dbc4b41
+2026-07-14 12:20:28.567 [http-nio-8080-exec-3] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-14 12:20:28.655 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:20:28.658 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:20:28.693 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:20:28.694 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:20:28.696 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:20:28.697 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:20:28.699 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:20:28.699 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:20:28.702 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:20:28.702 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:20:28.704 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:20:28.705 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:20:28.706 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:20:28.707 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:20:28.708 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:20:28.708 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:20:28.709 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:20:28.710 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:20:28.711 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:20:28.711 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:20:28.712 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:20:28.712 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:20:28.713 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:20:28.713 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:20:28.714 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:20:28.714 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:20:28.715 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:20:28.715 [http-nio-8080-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:20:28.716 [http-nio-8080-exec-3] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-14 12:20:31.834 [http-nio-8080-exec-2] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Failure in @ExceptionHandler com.unigraph.exception.GlobalExceptionHandler#handleGeneric(Exception)
+org.springframework.http.converter.HttpMessageConversionException: Type definition error: [simple type, class java.time.LocalDateTime]
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.writeInternal(AbstractJackson2HttpMessageConverter.java:489)
+	at org.springframework.http.converter.AbstractGenericHttpMessageConverter.write(AbstractGenericHttpMessageConverter.java:114)
+	at org.springframework.web.servlet.mvc.method.annotation.AbstractMessageConverterMethodProcessor.writeWithMessageConverters(AbstractMessageConverterMethodProcessor.java:297)
+	at org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor.handleReturnValue(HttpEntityMethodProcessor.java:245)
+	at org.springframework.web.method.support.HandlerMethodReturnValueHandlerComposite.handleReturnValue(HandlerMethodReturnValueHandlerComposite.java:78)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:136)
+	at org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver.doResolveHandlerMethodException(ExceptionHandlerExceptionResolver.java:432)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodExceptionResolver.doResolveException(AbstractHandlerMethodExceptionResolver.java:74)
+	at org.springframework.web.servlet.handler.AbstractHandlerExceptionResolver.resolveException(AbstractHandlerExceptionResolver.java:161)
+	at org.springframework.web.servlet.handler.HandlerExceptionResolverComposite.resolveException(HandlerExceptionResolverComposite.java:80)
+	at org.springframework.web.servlet.DispatcherServlet.processHandlerException(DispatcherServlet.java:1357)
+	at org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1160)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1106)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: com.fasterxml.jackson.databind.exc.InvalidDefinitionException: Java 8 date/time type `java.time.LocalDateTime` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: com.unigraph.exception.ErrorResponse["timestamp"])
+	at com.fasterxml.jackson.databind.exc.InvalidDefinitionException.from(InvalidDefinitionException.java:77)
+	at com.fasterxml.jackson.databind.SerializerProvider.reportBadDefinition(SerializerProvider.java:1308)
+	at com.fasterxml.jackson.databind.ser.impl.UnsupportedTypeSerializer.serialize(UnsupportedTypeSerializer.java:35)
+	at com.fasterxml.jackson.databind.ser.BeanPropertyWriter.serializeAsField(BeanPropertyWriter.java:732)
+	at com.fasterxml.jackson.databind.ser.std.BeanSerializerBase.serializeFields(BeanSerializerBase.java:772)
+	at com.fasterxml.jackson.databind.ser.BeanSerializer.serialize(BeanSerializer.java:178)
+	at com.fasterxml.jackson.databind.ser.DefaultSerializerProvider._serialize(DefaultSerializerProvider.java:479)
+	at com.fasterxml.jackson.databind.ser.DefaultSerializerProvider.serializeValue(DefaultSerializerProvider.java:318)
+	at com.fasterxml.jackson.databind.ObjectWriter$Prefetch.serialize(ObjectWriter.java:1572)
+	at com.fasterxml.jackson.databind.ObjectWriter.writeValue(ObjectWriter.java:1061)
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.writeInternal(AbstractJackson2HttpMessageConverter.java:483)
+	... 51 common frames omitted
+2026-07-14 12:20:31.835 [http-nio-8080-exec-2] WARN  o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported]
+2026-07-14 12:26:06.681 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-07-14 12:26:06.690 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-07-14 12:29:36.537 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-14 12:29:36.577 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 16628 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-07-14 12:29:36.577 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-07-14 12:29:36.578 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-14 12:29:37.580 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-14 12:29:37.587 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-14 12:29:37.589 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-14 12:29:37.589 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-07-14 12:29:37.637 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-14 12:29:37.638 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1025 ms
+2026-07-14 12:29:38.068 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-07-14 12:29:38.083 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-07-14 12:29:38.092 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 1.96 seconds (process running for 2.318)
+2026-07-14 12:29:43.891 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-14 12:29:43.892 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-07-14 12:29:43.896 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 4 ms
+2026-07-14 12:29:43.952 [http-nio-8080-exec-1] INFO  c.u.controller.DepartmentController - Received request to fetch all departments
+2026-07-14 12:29:43.953 [http-nio-8080-exec-1] INFO  c.u.s.s.DepartmentServiceimpl - Fetching all departments
+2026-07-14 12:29:43.954 [http-nio-8080-exec-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-14 12:29:43.956 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-14 12:29:43.963 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-14 12:29:44.250 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1e9850ad
+2026-07-14 12:29:44.251 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-14 12:29:48.773 [http-nio-8080-exec-2] INFO  c.u.controller.DepartmentController - Received request to fetch all departments
+2026-07-14 12:29:48.773 [http-nio-8080-exec-2] INFO  c.u.s.s.DepartmentServiceimpl - Fetching all departments
+2026-07-14 12:29:48.773 [http-nio-8080-exec-2] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-14 12:29:48.773 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-14 12:59:05.552 [http-nio-8080-exec-4] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-14 12:59:05.563 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-14 12:59:05.629 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:59:05.634 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:59:05.683 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:59:05.684 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:59:05.685 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:59:05.686 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:59:05.688 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:59:05.688 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:59:05.690 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:59:05.690 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:59:05.692 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:59:05.692 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:59:05.696 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:59:05.697 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:59:05.698 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:59:05.698 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:59:05.700 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:59:05.700 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:59:05.701 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:59:05.702 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:59:05.702 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:59:05.704 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:59:05.705 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:59:05.705 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:59:05.706 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:59:05.706 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:59:05.706 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-14 12:59:05.706 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-14 12:59:05.707 [http-nio-8080-exec-4] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-14 12:59:16.614 [http-nio-8080-exec-5] INFO  c.u.controller.DepartmentController - Received request to fetch all departments
+2026-07-14 12:59:16.614 [http-nio-8080-exec-5] INFO  c.u.s.s.DepartmentServiceimpl - Fetching all departments
+2026-07-14 12:59:16.614 [http-nio-8080-exec-5] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching all departments from database
+2026-07-14 12:59:16.614 [http-nio-8080-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, head FROM departments]
+2026-07-14 13:47:56.326 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=36m41s315ms507µs600ns).
+2026-07-14 15:34:34.666 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=8m6s369ms750µs900ns).
+2026-07-14 16:42:00.286 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=8m24s416ms258µs600ns).
+2026-07-14 18:27:11.939 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=6m39s923ms176µs100ns).

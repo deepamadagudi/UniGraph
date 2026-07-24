@@ -7,8 +7,11 @@ import com.unigraph.model.Course;
 import com.unigraph.model.Department;
 import com.unigraph.model.Student;
 import com.unigraph.repository.repository.DepartmentRepository;
+import org.springframework.jdbc.core.CallableStatementCallback;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+import org.springframework.jdbc.core.JdbcTemplate;
+import java.sql.CallableStatement;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,6 +26,7 @@ public class DepartmentRepositoryimpl implements DepartmentRepository {
     private final DepartmentRowMapper rowMapper;
     private final CourseRowMapper  courseRowMapper;   // ← Course mapper
     private final StudentRowMapper studentRowMapper;
+
     // Spring injects JdbcTemplate automatically via constructor injection
     public DepartmentRepositoryimpl(JdbcTemplate jdbc, DepartmentRowMapper rowMapper, CourseRowMapper courseRowMapper, StudentRowMapper studentRowMapper) {
         this.jdbc = jdbc;
@@ -67,7 +71,6 @@ public class DepartmentRepositoryimpl implements DepartmentRepository {
 //    }
         @Override
         public int deleteById(Long id) {
-
             return jdbc.update(
                     "DELETE FROM departments WHERE id = ?",
                     id
@@ -78,8 +81,9 @@ public class DepartmentRepositoryimpl implements DepartmentRepository {
     @Override
     public List<Course> findCoursesByDeptId(Long deptId) {
         log.info("Fetching courses for deptId: {}", deptId);
+        log.info("DepartmentRepositoryImpl.findCoursesByDeptId() called");
         return jdbc.query(
-                "SELECT id, name, credits, capacity, dept_id " +
+                "SELECT id, name, credits, capacity, dept_id, professor_id, suggested_isbn, cover_url " +
                         "FROM courses WHERE dept_id = ?",
                 courseRowMapper, deptId
         );
@@ -89,13 +93,29 @@ public class DepartmentRepositoryimpl implements DepartmentRepository {
     public List<Student> findStudentsByCourseId(Long courseId) {
         log.info("Fetching students for courseId: {}", courseId);
         return jdbc.query(
-                "SELECT s.id, s.name, s.email " +
+                "SELECT s.id, s.name, s.email, " +
+                        "s.mobile_number, s.parent_mobile_number, " +
+                        "s.city, s.region, s.lat, s.lon " +
                         "FROM students s " +
                         "JOIN enrollments e ON s.id = e.student_id " +
                         "WHERE e.course_id = ?",
-                studentRowMapper, courseId
+                studentRowMapper,
+                courseId
         );
     }
+//
+//    @Override
+//    public List<Student> findStudentsByCourseId(Long courseId) {
+//        log.info("Fetching students for courseId: {}", courseId);
+//        return jdbc.query(
+//                "SELECT s.id, s.name, s.email, " +
+//                        "s.mobile_number, s.parent_mobile_number " +
+//                        "FROM students s " +
+//                        "JOIN enrollments e ON s.id = e.student_id " +
+//                        "WHERE e.course_id = ?",
+//                studentRowMapper, courseId
+//        );
+//    }
 
     @Override
     public int countEnrollmentsByCourseId(Long courseId) {
@@ -103,6 +123,19 @@ public class DepartmentRepositoryimpl implements DepartmentRepository {
         return jdbc.queryForObject(
                 "SELECT COUNT(*) FROM enrollments WHERE course_id = ?",
                 Integer.class, courseId
+        );
+    }
+
+    @Override
+    public void deleteDepartment(Long departmentId) {
+        String sql = "{CALL sp_DeleteDepartment(?)}";
+        jdbc.execute(
+                "{CALL sp_DeleteDepartment(?)}",
+                (CallableStatementCallback<Void>) cs -> {
+                    cs.setLong(1, departmentId);
+                    cs.execute();
+                    return null;
+                }
         );
     }
 }

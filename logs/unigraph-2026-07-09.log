@@ -1,0 +1,3204 @@
+2026-07-09 10:26:02.481 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-09 10:26:02.518 [main] INFO  com.unigraph.UniGraphApplication - Starting UniGraphApplication using Java 17.0.19 with PID 4132 (C:\Java\Java-Project\UniGraph\target\classes started by deepa.madagudi_istee in C:\Java\Java-Project\UniGraph)
+2026-07-09 10:26:02.518 [main] DEBUG com.unigraph.UniGraphApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-07-09 10:26:02.519 [main] INFO  com.unigraph.UniGraphApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-09 10:26:03.669 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-09 10:26:03.674 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-09 10:26:03.677 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-09 10:26:03.677 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-07-09 10:26:03.722 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-09 10:26:03.723 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1165 ms
+2026-07-09 10:26:04.118 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-07-09 10:26:04.142 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-07-09 10:26:04.150 [main] INFO  com.unigraph.UniGraphApplication - Started UniGraphApplication in 2.075 seconds (process running for 2.632)
+2026-07-09 10:27:18.553 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-09 10:27:18.554 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-07-09 10:27:18.557 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-07-09 10:27:18.951 [http-nio-8080-exec-1] INFO  c.u.controller.CourseController - Received request to create course with name=Maths
+2026-07-09 10:27:18.966 [http-nio-8080-exec-1] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching department with id: 1
+2026-07-09 10:27:18.969 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 10:27:18.970 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, head FROM departments WHERE id = ?]
+2026-07-09 10:27:18.976 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-09 10:27:19.477 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@29ee6778
+2026-07-09 10:27:19.483 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-09 10:27:19.605 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 10:27:19.605 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id,name,email,dept_id FROM professors WHERE id=?]
+2026-07-09 10:27:19.610 [http-nio-8080-exec-1] INFO  c.u.r.r.CourseRepositoryimpl - Creating new course: Maths
+2026-07-09 10:27:19.612 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL update and returning generated keys
+2026-07-09 10:27:19.613 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement
+2026-07-09 10:27:19.650 [http-nio-8080-exec-1] INFO  c.u.r.r.CourseRepositoryimpl - Course created successfully with id: 16
+2026-07-09 10:27:19.650 [http-nio-8080-exec-1] INFO  c.u.s.s.CourseServiceimpl - Course saved with id: 16 — enrichment starting in background
+2026-07-09 10:27:19.655 [enrichment-1] INFO  c.u.service.CourseEnrichmentTask - [enrichment-thread] Starting enrichment for courseId=16, title=Maths
+2026-07-09 10:27:22.425 [enrichment-1] INFO  c.u.r.r.CourseRepositoryimpl - Updating enrichment for courseId: 16
+2026-07-09 10:27:22.426 [enrichment-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL update
+2026-07-09 10:27:22.427 [enrichment-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE courses SET suggested_isbn = ?, cover_url = ? WHERE id = ?]
+2026-07-09 10:27:22.438 [enrichment-1] DEBUG o.s.jdbc.core.StatementCreatorUtils - JDBC getParameterType call failed - using fallback method instead: java.sql.SQLException: Parameter metadata not available for the given statement
+2026-07-09 10:27:22.467 [enrichment-1] INFO  c.u.service.CourseEnrichmentTask - [enrichment-thread] Enrichment saved for courseId=16 — ISBN=null, CoverUrl=https://covers.openlibrary.org/b/id/2584771-M.jpg
+2026-07-09 10:39:44.653 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m54s926ms609µs500ns).
+2026-07-09 11:16:11.769 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=22m56s898ms944µs200ns).
+2026-07-09 11:31:12.912 [http-nio-8080-exec-7] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 11:31:12.920 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 11:31:12.955 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:31:12.955 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:31:12.962 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:31:12.963 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:31:12.964 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:31:12.964 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:31:12.965 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:31:12.965 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:31:12.966 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:31:12.966 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:31:12.967 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:31:12.967 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:31:12.968 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:31:12.969 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:31:12.970 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:31:12.970 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:31:12.971 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:31:12.971 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:31:12.971 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:31:12.971 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:31:12.972 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:31:12.972 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:31:12.972 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:31:12.972 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:31:12.973 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:31:12.973 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:31:12.974 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:31:12.974 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:31:12.975 [http-nio-8080-exec-7] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 11:47:24.702 [http-nio-8080-exec-6] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 11:47:24.703 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 11:47:24.705 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:47:24.706 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:47:24.715 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:47:24.715 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:47:24.717 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:47:24.718 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:47:24.719 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:47:24.719 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:47:24.720 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:47:24.720 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:47:24.720 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:47:24.720 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:47:24.723 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:47:24.723 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:47:24.724 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:47:24.724 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:47:24.725 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:47:24.725 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:47:24.725 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:47:24.726 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:47:24.726 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:47:24.726 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:47:24.727 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:47:24.727 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:47:24.727 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:47:24.727 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:47:24.728 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:47:24.728 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:47:24.729 [http-nio-8080-exec-6] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 11:48:15.239 [http-nio-8080-exec-4] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 11:48:15.239 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 11:48:15.241 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:48:15.241 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:48:15.242 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:48:15.242 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:48:15.244 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:48:15.244 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:48:15.245 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:48:15.246 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:48:15.247 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:48:15.247 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:48:15.250 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:48:15.250 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:48:15.253 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:48:15.253 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:48:15.254 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:48:15.254 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:48:15.255 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:48:15.255 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:48:15.256 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:48:15.257 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:48:15.257 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:48:15.257 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:48:15.258 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:48:15.258 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:48:15.259 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:48:15.260 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:48:15.260 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:48:15.261 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:48:15.261 [http-nio-8080-exec-4] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 11:52:38.939 [http-nio-8080-exec-9] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 11:52:38.939 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 11:52:38.941 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:52:38.941 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:52:38.942 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:52:38.942 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:52:38.943 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:52:38.943 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:52:38.944 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:52:38.944 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:52:38.945 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:52:38.945 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:52:38.946 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:52:38.946 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:52:38.946 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:52:38.946 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:52:38.947 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:52:38.947 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:52:38.947 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:52:38.948 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:52:38.948 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:52:38.948 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:52:38.949 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:52:38.949 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:52:38.950 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:52:38.950 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:52:38.952 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:52:38.952 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:52:38.953 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:52:38.954 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:52:38.956 [http-nio-8080-exec-9] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 11:54:03.503 [http-nio-8080-exec-2] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 11:54:03.503 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 11:54:03.504 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:03.504 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:03.506 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:03.506 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:03.508 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:03.508 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:03.509 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:03.510 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:03.511 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:03.511 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:03.512 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:03.512 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:03.516 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:03.516 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:03.518 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:03.518 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:03.519 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:03.520 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:03.521 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:03.521 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:03.522 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:03.522 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:03.524 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:03.524 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:03.524 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:03.524 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:03.525 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:03.525 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:03.526 [http-nio-8080-exec-2] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 11:54:21.457 [http-nio-8080-exec-1] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 11:54:21.457 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 11:54:21.459 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:21.459 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:21.460 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:21.460 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:21.461 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:21.461 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:21.462 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:21.462 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:21.463 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:21.463 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:21.464 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:21.465 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:21.466 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:21.466 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:21.467 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:21.469 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:21.470 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:21.470 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:21.471 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:21.471 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:21.472 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:21.472 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:21.474 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:21.474 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:21.475 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:21.475 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:21.476 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:54:21.476 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:54:21.476 [http-nio-8080-exec-1] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 11:59:19.638 [http-nio-8080-exec-7] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 11:59:19.639 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 11:59:19.641 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:59:19.642 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:59:19.643 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:59:19.643 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:59:19.644 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:59:19.644 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:59:19.645 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:59:19.645 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:59:19.646 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:59:19.646 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:59:19.646 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:59:19.646 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:59:19.647 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:59:19.647 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:59:19.648 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:59:19.648 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:59:19.650 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:59:19.650 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:59:19.653 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:59:19.653 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:59:19.656 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:59:19.656 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:59:19.660 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:59:19.661 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:59:19.662 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:59:19.662 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:59:19.663 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 11:59:19.664 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 11:59:19.664 [http-nio-8080-exec-7] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 12:02:30.708 [http-nio-8080-exec-6] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 12:02:30.708 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 12:02:30.712 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:30.712 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:30.716 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:30.717 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:30.718 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:30.718 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:30.719 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:30.719 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:30.721 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:30.721 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:30.723 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:30.723 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:30.731 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:30.732 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:30.735 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:30.735 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:30.737 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:30.737 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:30.741 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:30.741 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:30.743 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:30.743 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:30.743 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:30.743 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:30.745 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:30.745 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:30.746 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:30.747 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:30.748 [http-nio-8080-exec-6] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 12:02:59.037 [http-nio-8080-exec-4] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 12:02:59.038 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 12:02:59.040 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:59.040 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:59.041 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:59.041 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:59.042 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:59.042 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:59.044 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:59.044 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:59.047 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:59.047 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:59.048 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:59.049 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:59.049 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:59.049 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:59.050 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:59.050 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:59.053 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:59.054 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:59.055 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:59.055 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:59.057 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:59.057 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:59.058 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:59.058 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:59.059 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:59.059 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:59.059 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:02:59.059 [http-nio-8080-exec-4] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:02:59.060 [http-nio-8080-exec-4] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 12:04:46.042 [http-nio-8080-exec-9] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 12:04:46.043 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 12:04:46.044 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:04:46.044 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:04:46.047 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:04:46.047 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:04:46.048 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:04:46.048 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:04:46.049 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:04:46.050 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:04:46.050 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:04:46.050 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:04:46.054 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:04:46.055 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:04:46.056 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:04:46.056 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:04:46.059 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:04:46.059 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:04:46.060 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:04:46.060 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:04:46.063 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:04:46.063 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:04:46.064 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:04:46.064 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:04:46.065 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:04:46.066 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:04:46.067 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:04:46.067 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:04:46.071 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:04:46.071 [http-nio-8080-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:04:46.074 [http-nio-8080-exec-9] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 12:05:06.086 [http-nio-8080-exec-10] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 12:05:06.086 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 12:05:06.088 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:05:06.088 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:05:06.089 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:05:06.090 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:05:06.092 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:05:06.093 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:05:06.096 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:05:06.097 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:05:06.099 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:05:06.099 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:05:06.100 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:05:06.100 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:05:06.101 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:05:06.101 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:05:06.103 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:05:06.103 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:05:06.104 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:05:06.104 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:05:06.104 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:05:06.104 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:05:06.105 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:05:06.105 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:05:06.105 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:05:06.105 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:05:06.107 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:05:06.107 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:05:06.107 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:05:06.107 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:05:06.108 [http-nio-8080-exec-10] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 12:06:21.545 [http-nio-8080-exec-1] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 12:06:21.545 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 12:06:21.547 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:06:21.547 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:06:21.548 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:06:21.548 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:06:21.549 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:06:21.549 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:06:21.550 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:06:21.550 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:06:21.551 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:06:21.551 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:06:21.552 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:06:21.553 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:06:21.555 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:06:21.555 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:06:21.556 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:06:21.556 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:06:21.556 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:06:21.557 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:06:21.558 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:06:21.558 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:06:21.559 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:06:21.559 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:06:21.561 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:06:21.561 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:06:21.561 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:06:21.561 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:06:21.564 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:06:21.565 [http-nio-8080-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:06:21.566 [http-nio-8080-exec-1] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 12:07:58.758 [http-nio-8080-exec-7] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 12:07:58.758 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 12:07:58.759 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:07:58.759 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:07:58.760 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:07:58.760 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:07:58.761 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:07:58.761 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:07:58.762 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:07:58.762 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:07:58.764 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:07:58.764 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:07:58.765 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:07:58.765 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:07:58.766 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:07:58.767 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:07:58.769 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:07:58.769 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:07:58.770 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:07:58.770 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:07:58.770 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:07:58.770 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:07:58.772 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:07:58.772 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:07:58.773 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:07:58.773 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:07:58.773 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:07:58.773 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:07:58.774 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:07:58.774 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:07:58.775 [http-nio-8080-exec-7] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 12:09:14.265 [http-nio-8080-exec-6] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 12:09:14.266 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 12:09:14.268 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:09:14.268 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:09:14.269 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:09:14.269 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:09:14.270 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:09:14.270 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:09:14.273 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:09:14.273 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:09:14.274 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:09:14.274 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:09:14.276 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:09:14.277 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:09:14.278 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:09:14.278 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:09:14.279 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:09:14.279 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:09:14.280 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:09:14.281 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:09:14.282 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:09:14.283 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:09:14.284 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:09:14.284 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:09:14.284 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:09:14.284 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:09:14.285 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:09:14.285 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:09:14.286 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:09:14.286 [http-nio-8080-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:09:14.286 [http-nio-8080-exec-6] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 12:12:18.652 [http-nio-8080-exec-8] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 12:12:18.652 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 12:12:18.653 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:12:18.654 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:12:18.654 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:12:18.655 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:12:18.655 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:12:18.655 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:12:18.656 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:12:18.656 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:12:18.657 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:12:18.658 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:12:18.659 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:12:18.659 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:12:18.660 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:12:18.660 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:12:18.661 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:12:18.661 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:12:18.661 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:12:18.661 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:12:18.662 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:12:18.662 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:12:18.662 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:12:18.662 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:12:18.663 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:12:18.663 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:12:18.664 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:12:18.664 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:12:18.665 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:12:18.665 [http-nio-8080-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:12:18.666 [http-nio-8080-exec-8] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 12:17:49.543 [http-nio-8080-exec-10] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 12:17:49.544 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 12:17:49.550 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:17:49.550 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:17:49.556 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:17:49.556 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:17:49.559 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:17:49.559 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:17:49.560 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:17:49.560 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:17:49.562 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:17:49.562 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:17:49.565 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:17:49.565 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:17:49.568 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:17:49.568 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:17:49.569 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:17:49.569 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:17:49.570 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:17:49.570 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:17:49.571 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:17:49.572 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:17:49.573 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:17:49.573 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:17:49.574 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:17:49.575 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:17:49.576 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:17:49.576 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:17:49.577 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:17:49.577 [http-nio-8080-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:17:49.578 [http-nio-8080-exec-10] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 12:18:08.278 [http-nio-8080-exec-2] INFO  c.u.controller.StudentController - GET /students request received
+2026-07-09 12:18:08.278 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id, name, email, mobile_number, parent_mobile_number,city, region, lat, lon FROM students]
+2026-07-09 12:18:08.280 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:18:08.280 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:18:08.281 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:18:08.282 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:18:08.284 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:18:08.284 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:18:08.286 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:18:08.286 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:18:08.287 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:18:08.287 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:18:08.290 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:18:08.290 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:18:08.291 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:18:08.291 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:18:08.292 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:18:08.293 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:18:08.294 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:18:08.294 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:18:08.295 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:18:08.296 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:18:08.296 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:18:08.297 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:18:08.298 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:18:08.298 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:18:08.299 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:18:08.299 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:18:08.301 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:18:08.301 [http-nio-8080-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT c.id,
+       c.name,
+       c.credits,
+       c.capacity,
+       c.dept_id,
+       c.professor_id,
+       c.suggested_isbn,
+       c.cover_url
+FROM courses c
+JOIN enrollments e ON c.id = e.course_id
+WHERE e.student_id = ?
+]
+2026-07-09 12:18:08.303 [http-nio-8080-exec-2] INFO  c.u.controller.StudentController - Fetched 14 students
+2026-07-09 12:41:11.398 [http-nio-8080-exec-7] INFO  c.u.controller.CourseController - Received request to create course with name=Trignomentry
+2026-07-09 12:41:11.400 [http-nio-8080-exec-7] INFO  c.u.r.r.DepartmentRepositoryimpl - Fetching department with id: 3
+2026-07-09 12:41:11.401 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:41:11.401 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, name, head FROM departments WHERE id = ?]
+2026-07-09 12:41:11.410 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-07-09 12:41:11.410 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id,name,email,dept_id FROM professors WHERE id=?]
+2026-07-09 12:41:11.413 [http-nio-8080-exec-7] INFO  c.u.r.r.CourseRepositoryimpl - Creating new course: Trignomentry
+2026-07-09 12:41:11.414 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL update and returning generated keys
+2026-07-09 12:41:11.414 [http-nio-8080-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement
+2026-07-09 12:41:11.435 [http-nio-8080-exec-7] INFO  c.u.r.r.CourseRepositoryimpl - Course created successfully with id: 17
+2026-07-09 12:41:11.435 [http-nio-8080-exec-7] INFO  c.u.s.s.CourseServiceimpl - Course saved with id: 17 — enrichment starting in background
+2026-07-09 12:41:11.449 [enrichment-2] INFO  c.u.service.CourseEnrichmentTask - [enrichment-thread] Starting enrichment for courseId=17, title=Trignomentry
+2026-07-09 12:41:12.607 [enrichment-2] INFO  c.u.r.r.CourseRepositoryimpl - Updating enrichment for courseId: 17
+2026-07-09 12:41:12.608 [enrichment-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL update
+2026-07-09 12:41:12.608 [enrichment-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE courses SET suggested_isbn = ?, cover_url = ? WHERE id = ?]
+2026-07-09 12:41:12.609 [enrichment-2] DEBUG o.s.jdbc.core.StatementCreatorUtils - JDBC getParameterType call failed - using fallback method instead: java.sql.SQLException: Parameter metadata not available for the given statement
+2026-07-09 12:41:12.611 [enrichment-2] DEBUG o.s.jdbc.core.StatementCreatorUtils - JDBC getParameterType call failed - using fallback method instead: java.sql.SQLException: Parameter metadata not available for the given statement
+2026-07-09 12:41:12.612 [enrichment-2] INFO  c.u.service.CourseEnrichmentTask - [enrichment-thread] Enrichment saved for courseId=17 — ISBN=null, CoverUrl=null
+2026-07-09 14:04:03.313 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h1m49s733ms697µs300ns).
+2026-07-09 14:19:54.277 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-07-09 14:19:54.284 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

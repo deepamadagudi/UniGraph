@@ -77,9 +77,10 @@ public class DepartmentServiceimpl implements DepartmentService {
     public String delete(Long id) {
         log.info("Deleting department with id: {}", id);
         getById(id);
-        enrollmentRepo.deleteByDepartmentId(id);
-        courseRepo.deleteByDepartmentId(id);
-        departmentRepo.deleteById(id);
+//        enrollmentRepo.deleteByDepartmentId(id);
+//        courseRepo.deleteByDepartmentId(id);
+//        departmentRepo.deleteById(id);
+        repo.deleteDepartment(id);
         log.info("Department deleted successfully with id: {}", id);
         return messageSource.getMessage("department.deleted", null, Locale.getDefault());
     }

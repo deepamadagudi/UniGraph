@@ -1,5 +1,6 @@
 package com.unigraph.repository.repositoryimplementation;
 
+import com.unigraph.dto.CourseLookupResult;
 import com.unigraph.mapper.CourseRowMapper;
 import com.unigraph.model.Course;
 import com.unigraph.repository.repository.CourseRepository;
@@ -20,7 +21,9 @@ public class CourseRepositoryimpl implements CourseRepository {
     private final JdbcTemplate jdbc;
     private final CourseRowMapper rowMapper;
 
-    public CourseRepositoryimpl(JdbcTemplate jdbc, CourseRowMapper rowMapper) {this.jdbc = jdbc;this.rowMapper = rowMapper;}
+    public CourseRepositoryimpl(JdbcTemplate jdbc, CourseRowMapper rowMapper) {
+        this.jdbc = jdbc;this.rowMapper = rowMapper;
+    }
 
     @Override
     public List<Course> findAll() {
@@ -39,18 +42,16 @@ public class CourseRepositoryimpl implements CourseRepository {
     public Long save(Course c) {
         log.info("Creating new course: {}", c.getName());
         String sql = "INSERT INTO courses (name, credits, capacity, dept_id, professor_id, " +
-                "suggested_isbn, cover_url) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?)";
+        "suggested_isbn, cover_url) " + "VALUES (?, ?, ?, ?, ?, ?, ?)";
         KeyHolder keyHolder = new GeneratedKeyHolder();
-        jdbc.update(connection -> {
-            PreparedStatement ps =
-                    connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+        jdbc.update(connection -> {PreparedStatement ps =
+            connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
             ps.setString(1, c.getName());
             ps.setInt(2, c.getCredits());
             ps.setInt(3, c.getCapacity());
             ps.setLong(4, c.getDeptId());
             ps.setLong(5, c.getProfessorId());
-            ps.setString(6, c.getSuggestedIsbn());  // ← add
+            ps.setString(6, c.getSuggestedIsbn());
             ps.setString(7, c.getCoverUrl());
             return ps;
         }, keyHolder);
@@ -79,9 +80,8 @@ public class CourseRepositoryimpl implements CourseRepository {
         log.info("Fetching courses for studentId: {}", studentId);
         return jdbc.query(
                 "SELECT c.id, c.name, c.credits, c.capacity, c.dept_id, c.professor_id, c.suggested_isbn, c.cover_url " +
-                        "FROM courses c JOIN enrollments e ON c.id = e.course_id WHERE e.student_id = ?",
-                rowMapper, studentId
-        );
+                        "FROM courses c JOIN departments d ON c.dept_id = d.id JOIN enrollments e ON c.id = e.course_id WHERE e.student_id = ?",
+                rowMapper, studentId);
     }
 
     @Override
@@ -92,6 +92,36 @@ public class CourseRepositoryimpl implements CourseRepository {
     @Override
     public int countEnrollments(Long courseId) {
         return jdbc.queryForObject(
-                "SELECT COUNT(*) FROM enrollments WHERE course_id = ?", Integer.class, courseId);
+                "SELECT COUNT(*) FROM enrollments WHERE course_id = ?",
+                Integer.class, courseId);
+    }
+
+    @Override
+    public int updateEnrichment(Long courseId, String isbn, String coverUrl) {
+        log.info("Updating enrichment for courseId: {}", courseId);
+        return jdbc.update(
+                "UPDATE courses SET suggested_isbn = ?, cover_url = ? WHERE id = ?",
+                isbn, coverUrl, courseId);
+
+    }
+
+    @Override
+    public CourseLookupResult findCourseByNameAndDepartment(String courseName, String departmentName) {
+        String sql = """
+        SELECT c.id AS course_id, c.credits AS credits, d.name AS department_name
+        FROM courses c
+        JOIN departments d ON d.id = c.dept_id
+        WHERE c.name = ? AND d.name = ?
+        ORDER BY c.id ASC
+        """;
+        List<CourseLookupResult> matches = jdbc.query(sql, (rs, rowNum) -> new CourseLookupResult(
+                rs.getLong("course_id"), rs.getInt("credits"), rs.getString("department_name")
+        ), courseName, departmentName);
+        if (matches.isEmpty()) return null;
+        if (matches.size() > 1) {
+            log.warn("Ambiguous match: {} courses named '{}' in department '{}' — using lowest id ({})",
+                    matches.size(), courseName, departmentName, matches.get(0).getCourseId());
+        }
+        return matches.get(0);
     }
 }

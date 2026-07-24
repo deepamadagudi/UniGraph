@@ -2,8 +2,10 @@ package com.unigraph.service.serviceimplementation;
 
 import com.unigraph.exception.EnrollmentException;
 import com.unigraph.exception.ResourceNotFoundException;
+import com.unigraph.mail.ReportMailService;
 import com.unigraph.model.Course;
 import com.unigraph.model.EnrollmentDetail;
+import com.unigraph.model.Student;
 import com.unigraph.repository.repositoryimplementation.CourseRepositoryimpl;
 import com.unigraph.repository.repositoryimplementation.EnrollmentRepositoryimpl;
 import com.unigraph.repository.repositoryimplementation.StudentRepositoryimpl;
@@ -12,8 +14,6 @@ import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import org.springframework.context.MessageSource;
-import java.util.Locale;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,15 +26,16 @@ public class EnrollmentServiceimpl implements EnrollmentService {
     private static final int MAX_COURSE_CAPACITY = 30;
     private static final int MAX_STUDENT_COURSES  = 5;
     private final MessageSource messageSource;
-
+    private final ReportMailService reportMailService;
 
     public EnrollmentServiceimpl(EnrollmentRepositoryimpl enrollRepo,
                                  CourseRepositoryimpl courseRepo,
-                                 StudentRepositoryimpl studentRepo, MessageSource messageSource) {
+                                 StudentRepositoryimpl studentRepo, MessageSource messageSource, ReportMailService reportMailService) {
         this.enrollRepo  = enrollRepo;
         this.courseRepo  = courseRepo;
         this.studentRepo = studentRepo;
         this.messageSource = messageSource;
+        this.reportMailService = reportMailService;
     }
 
     public void enroll(Long studentId, Long courseId) {
@@ -76,9 +77,10 @@ public class EnrollmentServiceimpl implements EnrollmentService {
             log.error("Student {} has reached maximum course limit", studentId);
             throw new EnrollmentException("Student " + studentId + " is already enrolled in 5 courses.");
         }
-
-        // All checks passed — insert into join table
         enrollRepo.enroll(studentId, courseId);
+        Student student = studentRepo.findById(studentId);
+        List<Course> courses = courseRepo.findCoursesByStudentId(studentId);
+//        reportMailService.sendStudentRegistrationEmail(student, courses);
         log.info("Enrollment successful. StudentId: {}, CourseId: {}", studentId, courseId);
     }
 
